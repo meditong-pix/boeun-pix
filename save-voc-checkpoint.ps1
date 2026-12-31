@@ -3,7 +3,7 @@ $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $checkpoint = Join-Path $root ".voc-latest-checkpoint"
 $files = @(
-  "index.html",
+  "index-old.html",
   "voc-statistics-mock.html",
   "sync-voc-statistics.ps1",
   "sync-voc-menus-from-master.ps1"

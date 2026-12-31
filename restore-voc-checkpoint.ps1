@@ -10,7 +10,7 @@ if (-not (Test-Path -LiteralPath $manifestPath)) {
 
 $manifest = [IO.File]::ReadAllText($manifestPath, [Text.Encoding]::UTF8) | ConvertFrom-Json
 $files = @(
-  "index.html",
+  "index-old.html",
   "voc-statistics-mock.html",
   "sync-voc-statistics.ps1",
   "sync-voc-menus-from-master.ps1"

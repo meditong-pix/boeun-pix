@@ -1,7 +1,7 @@
 $ErrorActionPreference = "Stop"
 
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
-$targetPath = Join-Path $root "index.html"
+$targetPath = Join-Path $root "index-old.html"
 $sourcePath = (
   Get-ChildItem -Path "D:\*\*\html\*\*Cursor-v23.html" -File |
   Select-Object -First 1

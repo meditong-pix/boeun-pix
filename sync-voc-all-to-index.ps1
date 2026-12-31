@@ -1,7 +1,7 @@
 $ErrorActionPreference = "Stop"
 
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
-$indexPath = Join-Path $root "index.html"
+$indexPath = Join-Path $root "index-old.html"
 $mocks = @(
   @{ Key = "statistics"; File = "voc-statistics-mock.html"; TemplateId = "voc-statistics-mock-src" }
   @{ Key = "settings";   File = "voc-settings-mock.html";   TemplateId = "voc-settings-mock-src" }

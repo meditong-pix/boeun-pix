@@ -561,6 +561,9 @@ class App extends React.Component {
     super(props);
     // 페이지를 열면 항상 기본값(10세 단위, 연령대로 표기)으로 시작
     this.state.side = innerWidth > 900;
+    // 다른 메뉴 화면에서 #kw, #slist처럼 바로 열 수 있다
+    const first = location.hash.slice(1);
+    if (['kw', 'slist', 'age', 'vset', 'sset', 'px', 'voc'].includes(first)) this.state.page = first;
   }
   componentDidMount() {
     this.esc = e => { if (e.key === 'Escape' && (this.state.dialog || this.state.vd)) this.setState({ dialog: '', vd: null }); };
@@ -736,13 +739,14 @@ class App extends React.Component {
     const ON = '#7c1fff';
     const N = (label, d, act, go, subs, isNew) => ({ label, d, go, isNew: !!isNew, bg: act ? '#eee5fd' : 'transparent', color: act ? ON : '#515a65', hasSubs: subs.length > 0, subs });
     const S = (label, key, go, isNew) => ({ label, go, isNew: !!isNew, color: s.page === key ? ON : '#5d6875', weight: s.page === key ? 600 : 500 });
+    const to = file => () => { location.href = '../' + file; };
     const nav = [
-      N('대시보드', IC.dash, false, oos, []), N('환자관리', IC.users, false, oos, []),
-      N('설문 관리', IC.clip, inSv, goSlist, [S('설문 목록', inSv ? s.page : '-', goSlist), S('설문 결과', '-', oos)]),
-      N('고객의 소리', IC.msg, inVoc, () => this.go('kw'), [S('VOC 접수 목록', '-', oos), S('키워드 관리', 'kw', () => this.go('kw'))]),
+      N('대시보드', IC.dash, false, to('index.html'), []), N('환자관리', IC.users, false, to('master/patients.html'), []),
+      N('설문 관리', IC.clip, inSv, goSlist, [S('설문 목록', inSv ? s.page : '-', goSlist), S('설문 결과', '-', to('master/survey-results.html'))]),
+      N('고객의 소리', IC.msg, inVoc, () => this.go('kw'), [S('VOC 접수 목록', '-', to('master/voc-inbox.html')), S('키워드 관리', 'kw', () => this.go('kw'))]),
       N('통계', IC.chart, isStat, () => this.go('px'), [S('환자경험평가', 'px', () => this.go('px')), S('VOC 통계', 'voc', () => this.go('voc'))]),
-      N('콘텐츠', IC.file, false, oos, [S('병원이용안내', '-', oos), S('공지사항', '-', oos), S('FAQ', '-', oos), S('배너 관리', '-', oos)]),
-      N('운영 관리', IC.flow, !top && !isStat && !inVoc && !inSv, oos, [S('조직 관리', '-', oos), S('직원 관리', '-', oos)].concat(top ? [] : [S('환경 설정', isStat || inVoc || inSv ? '-' : s.page, goHome, true)]))
+      N('콘텐츠', IC.file, false, to('master/guides.html'), [S('병원이용안내', '-', to('master/guides.html')), S('공지사항', '-', to('master/notices.html')), S('FAQ', '-', to('master/faq.html')), S('배너 관리', '-', to('master/banners.html'))]),
+      N('운영 관리', IC.flow, !top && !isStat && !inVoc && !inSv, to('master/org-departments.html'), [S('조직 관리', '-', to('master/org-departments.html')), S('직원 관리', '-', to('master/staff.html'))].concat(top ? [] : [S('환경 설정', isStat || inVoc || inSv ? '-' : s.page, goHome, true)]))
     ];
     if (top) nav.push(N('설정', GEAR, !isStat && !inVoc && !inSv, goHome, [], true));
 
