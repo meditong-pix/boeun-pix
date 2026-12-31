@@ -7,53 +7,61 @@
 <meta name="claude:search" content="픽스 병원관리자 화면의 환경 설정 메뉴를 직접 눌러보는 프로토타입. VOC·설문 제출 조건, VOC 채널, 키워드 관리, 연령대 시작·종료 나이 수정, 추가, 삭제, 통계 표기 방식 선택, 저장 후 환자경험평가 통계와 VOC 통계 반영 결과를 확인한다. 통계 수치는 예시 데이터이다.">
 <style>
 @font-face{font-family:"SUIT Variable";src:url(https://cdn.jsdelivr.net/npm/@sun-typeface/suit@2.0.5/fonts/variable/woff2/SUIT-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:light}
-body{margin:0;background:#ffffff}
-a{color:#7c1fff}a:hover{color:#5b12c4}
+/* 색 이름: t=글자, b=배경, l=선 */
+:root{color-scheme:light;--b-panel:#ffffff;--b-222325:#222325;--b-b9bfc8:#b9bfc8;--b-c4a3f7:#c4a3f7;--b-cfd3d9:#cfd3d9;--b-dcf7ea:#dcf7ea;--b-eceff4:#eceff4;--b-eee5fd:#eee5fd;--b-eef0f4:#eef0f4;--b-f1eafd:#f1eafd;--b-f3eefe:#f3eefe;--b-f3f4f8:#f3f4f8;--b-f5f2fb:#f5f2fb;--b-f8fafc:#f8fafc;--b-faf7ff:#faf7ff;--b-fdf0d2:#fdf0d2;--b-ffffff:#ffffff;--l-7a2fec:#7a2fec;--l-83610f:#83610f;--l-8b3dff:#8b3dff;--l-b9bfc8:#b9bfc8;--l-c02b3f:#c02b3f;--l-c6cbd3:#c6cbd3;--l-c6cbd6:#c6cbd6;--l-cfd3d9:#cfd3d9;--l-d5c2f8:#d5c2f8;--l-dcf7ea:#dcf7ea;--l-dfe2e6:#dfe2e6;--l-e3e6ea:#e3e6ea;--t-0f6b47:#0f6b47;--t-191f28:#191f28;--t-1b7f5c:#1b7f5c;--t-1f66b0:#1f66b0;--t-222325:#222325;--t-2a62b0:#2a62b0;--t-2b6cb0:#2b6cb0;--t-3c4551:#3c4551;--t-45515f:#45515f;--t-515a65:#515a65;--t-5b12c4:#5b12c4;--t-5d6875:#5d6875;--t-6420c9:#6420c9;--t-6b7480:#6b7480;--t-7a2fec:#7a2fec;--t-7a5200:#7a5200;--t-7c1fff:#7c1fff;--t-83610f:#83610f;--t-a83279:#a83279;--t-b83245:#b83245;--t-c02b3f:#c02b3f;--t-c3c8d0:#c3c8d0;--t-c4a3f7:#c4a3f7;}
+:root.dark{color-scheme:dark;--b-panel:#202027;--b-222325:#3a3a45;--b-b9bfc8:#4b4b59;--b-c4a3f7:#4a3a6b;--b-cfd3d9:#3c3c47;--b-dcf7ea:#1c3329;--b-eceff4:#2c2c35;--b-eee5fd:#352c49;--b-eef0f4:#2c2c35;--b-f1eafd:#2f2740;--b-f3eefe:#2a2436;--b-f3f4f8:#24242b;--b-f5f2fb:#24242b;--b-f8fafc:#202027;--b-faf7ff:#231e2e;--b-fdf0d2:#3a301c;--b-ffffff:#17181d;--l-7a2fec:#a86bff;--l-83610f:#f5c84c;--l-8b3dff:#a86bff;--l-b9bfc8:#4d4d59;--l-c02b3f:#ff8585;--l-c6cbd3:#4b4b59;--l-c6cbd6:#4b4b59;--l-cfd3d9:#3c3c47;--l-d5c2f8:#574675;--l-dcf7ea:#1c3329;--l-dfe2e6:#303039;--l-e3e6ea:#303039;--t-0f6b47:#58d69d;--t-191f28:#ffffff;--t-1b7f5c:#58d69d;--t-1f66b0:#78b9ff;--t-222325:#ffffff;--t-2a62b0:#78b9ff;--t-2b6cb0:#78b9ff;--t-3c4551:#d0d0d6;--t-45515f:#d0d0d6;--t-515a65:#afafb4;--t-5b12c4:#e6c6ff;--t-5d6875:#a3a3ad;--t-6420c9:#d69dff;--t-6b7480:#8d8d99;--t-7a2fec:#d69dff;--t-7a5200:#f2c66f;--t-7c1fff:#d69dff;--t-83610f:#f5c84c;--t-a83279:#df85b7;--t-b83245:#ff8585;--t-c02b3f:#ff8585;--t-c3c8d0:#5c5c68;--t-c4a3f7:#6d5a8c;}
+body{margin:0;background:var(--b-ffffff)}
+a{color:var(--t-7c1fff)}a:hover{color:var(--t-5b12c4)}
 .px button{font-family:inherit;letter-spacing:inherit;cursor:pointer}
 .px button:disabled{cursor:not-allowed}
-.px button:focus-visible,.px input:focus-visible{outline:2px solid #8b3dff;outline-offset:2px}
+.px button:focus-visible,.px input:focus-visible{outline:2px solid var(--l-8b3dff);outline-offset:2px}
 .px input{font-family:inherit}
-.px input::placeholder{color:#6b7480}
-.px-nav:hover{background:#f5f2fb}
+.px input::placeholder{color:var(--t-6b7480)}
+.px-nav:hover{background:var(--b-f5f2fb)}
 .px-t{border-collapse:separate;border-spacing:0;overflow:clip}
-.px-t td{border-bottom:1px solid #e3e6ea}
+.px-t td{border-bottom:1px solid var(--l-e3e6ea)}
 @media(max-width:900px){.px-side{position:absolute!important;inset:0 auto 0 0;z-index:4;box-shadow:0 0 30px rgba(20,25,40,.2)}.px-main{padding:28px 16px!important}}
 header span,header button{white-space:nowrap}
 @media(max-width:600px){header>:nth-child(n+3){display:none!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 .fb-tool{bottom:92px!important;right:20px!important}
-.fb-pill{position:fixed;right:20px;bottom:146px;z-index:99990;height:40px;padding:0 16px;border:0;border-radius:99px;background:#222325;color:#fff;font:600 13px 'SUIT Variable',system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(20,25,40,.25)}
-.fb-pill:focus-visible,.fb-box button:focus-visible{outline:2px solid #8b3dff;outline-offset:2px}
+.fb-pill{position:fixed;right:20px;bottom:146px;z-index:99990;height:40px;padding:0 16px;border:0;border-radius:99px;background:var(--b-222325);color:#fff;font:600 13px 'SUIT Variable',system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(20,25,40,.25)}
+.fb-pill:focus-visible,.fb-box button:focus-visible{outline:2px solid var(--l-8b3dff);outline-offset:2px}
 .fb-back{position:fixed;inset:0;z-index:100010;background:rgba(20,20,26,.45);display:grid;place-items:center;padding:16px;font-family:'SUIT Variable',system-ui,sans-serif}
-.fb-box{box-sizing:border-box;width:100%;max-width:560px;max-height:100%;overflow:auto;background:#fff;color:#222325;border-radius:14px;padding:24px 26px}
+.fb-box{box-sizing:border-box;width:100%;max-width:560px;max-height:100%;overflow:auto;background:var(--b-ffffff);color:var(--t-222325);border-radius:14px;padding:24px 26px}
 .fb-box h2{margin:0;font-size:18px}
-.fb-box p{margin:8px 0 16px;font-size:13.5px;color:#515a65;word-break:keep-all}
-.fb-box textarea{box-sizing:border-box;width:100%;height:260px;border:1px solid #b9bfc8;border-radius:10px;padding:12px 14px;font:14px/1.6 'SUIT Variable',system-ui,sans-serif;color:#222325;background:#f8fafc;resize:vertical}
-.fb-msg{min-height:20px;margin:8px 0;font-size:13px;color:#6420c9}
+.fb-box p{margin:8px 0 16px;font-size:13.5px;color:var(--t-515a65);word-break:keep-all}
+.fb-box textarea{box-sizing:border-box;width:100%;height:260px;border:1px solid var(--l-b9bfc8);border-radius:10px;padding:12px 14px;font:14px/1.6 'SUIT Variable',system-ui,sans-serif;color:var(--t-222325);background:var(--b-f8fafc);resize:vertical}
+.fb-msg{min-height:20px;margin:8px 0;font-size:13px;color:var(--t-6420c9)}
 .fb-btns{display:flex;justify-content:flex-end;gap:9px}
-.fb-btns button{height:42px;padding:0 18px;border:1px solid #b9bfc8;border-radius:9px;background:#fff;color:#222325;font:600 13.5px 'SUIT Variable',system-ui,sans-serif;cursor:pointer}
-.fb-btns .on{border-color:#7a2fec;background:#7a2fec;color:#fff}
+.fb-btns button{height:42px;padding:0 18px;border:1px solid var(--l-b9bfc8);border-radius:9px;background:var(--b-ffffff);color:var(--t-222325);font:600 13.5px 'SUIT Variable',system-ui,sans-serif;cursor:pointer}
+.fb-btns .on{border-color:var(--l-7a2fec);background:#7a2fec;color:#fff}
 @media(max-width:900px){.fb-tool,.fb-pill{display:none!important}}
 </style>
+<script>
+// 기본은 다크모드. 다른 메뉴 화면과 같은 설정을 쓴다.
+const setDark = on => { document.documentElement.classList.toggle('dark', on); try { localStorage.setItem('pix-plan:theme', on ? 'dark' : 'light'); } catch {} };
+document.documentElement.classList.add('dark');
+try { if (localStorage.getItem('pix-plan:theme') === 'light') document.documentElement.classList.remove('dark'); } catch {}
+</script>
 </head>
 <body>
 <div id="app"></div>
 <div id="feedback"></div>
 <script type="text/plain" id="view">
-<div class="px" style="position: relative; display: flex; height: 100dvh; min-height: 480px; overflow: hidden; background: #ffffff; color: #222325; font-family: 'SUIT Variable', system-ui, sans-serif; font-size: 14px; letter-spacing: 0.18px; line-height: 1.5">
+<div class="px" style="position: relative; display: flex; height: 100dvh; min-height: 480px; overflow: hidden; background: var(--b-ffffff); color: var(--t-222325); font-family: 'SUIT Variable', system-ui, sans-serif; font-size: 14px; letter-spacing: 0.18px; line-height: 1.5">
 
 <sc-if value="{{ side }}">
-<aside class="px-side" style="width: 278px; flex: none; box-sizing: border-box; border-right: 1px solid #dfe2e6; display: flex; flex-direction: column; background: #ffffff">
-  <div style="height: 64px; flex: none; box-sizing: border-box; padding: 0 18px 0 31px; border-bottom: 1px solid #dfe2e6; display: flex; align-items: center; justify-content: space-between">
+<aside class="px-side" style="width: 278px; flex: none; box-sizing: border-box; border-right: 1px solid var(--l-dfe2e6); display: flex; flex-direction: column; background: var(--b-ffffff)">
+  <div style="height: 64px; flex: none; box-sizing: border-box; padding: 0 18px 0 31px; border-bottom: 1px solid var(--l-dfe2e6); display: flex; align-items: center; justify-content: space-between">
     <div>
       <div style="display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600">강남메디통병원
-        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1b7f5c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--t-1b7f5c)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
       </div>
-      <div style="font-size: 11px; color: #515a65">PIX-메디통</div>
+      <div style="font-size: 11px; color: var(--t-515a65)">PIX-메디통</div>
     </div>
-    <button type="button" aria-label="메뉴 접기" onClick="{{ toggleSide }}" style="width: 36px; height: 36px; border: 0; background: none; color: #45515f; display: grid; place-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path></svg></button>
+    <button type="button" aria-label="메뉴 접기" onClick="{{ toggleSide }}" style="width: 36px; height: 36px; border: 0; background: none; color: var(--t-45515f); display: grid; place-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path></svg></button>
   </div>
   <nav aria-label="관리자 메뉴" style="flex: 1; overflow-y: auto; padding: 14px 18px">
     <sc-for list="{{ nav }}" as="m">
@@ -64,7 +72,7 @@ header span,header button{white-space:nowrap}
           <sc-if value="{{ m.isNew }}"><span style="margin-left: auto; font-size: 11px; font-weight: 700; color: #ffffff; background: #7a2fec; border-radius: 99px; padding: 1px 8px">신규</span></sc-if>
         </button>
         <sc-if value="{{ m.hasSubs }}">
-        <div style="margin-left: 17px; border-left: 1px solid #dfe2e6; padding-left: 16px">
+        <div style="margin-left: 17px; border-left: 1px solid var(--l-dfe2e6); padding-left: 16px">
           <sc-for list="{{ m.subs }}" as="s">
             <button type="button" class="px-nav" onClick="{{ s.go }}" style="width: 100%; height: 31px; border: 0; border-radius: 10px; background: none; padding: 0 6px; display: flex; align-items: center; gap: 9px; font-size: 13px; text-align: left; color: {{ s.color }}; font-weight: {{ s.weight }}">
               <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
@@ -77,47 +85,47 @@ header span,header button{white-space:nowrap}
       </div>
     </sc-for>
   </nav>
-  <div style="flex: none; margin: 0 18px; border-top: 1px solid #dfe2e6; height: 72px; display: flex; align-items: center; gap: 10px; padding: 0 9px; font-size: 13px; font-weight: 500; color: #45515f">
+  <div style="flex: none; margin: 0 18px; border-top: 1px solid var(--l-dfe2e6); height: 72px; display: flex; align-items: center; gap: 10px; padding: 0 9px; font-size: 13px; font-weight: 500; color: var(--t-45515f)">
     <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path><path d="M4 2C2.8 3.7 2 5.7 2 8"></path><path d="M22 8c0-2.3-.8-4.3-2-6"></path></svg>메디통-PIX 공지사항
   </div>
 </aside>
 </sc-if>
 
 <div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
-  <header style="height: 64px; flex: none; box-sizing: border-box; border-bottom: 1px solid #dfe2e6; padding: 0 32px 0 24px; display: flex; align-items: center; gap: 12px; box-shadow: 0 1px 4px rgba(20,25,40,.06)">
-    <sc-if value="{{ sideClosed }}"><button type="button" aria-label="메뉴 펼치기" onClick="{{ toggleSide }}" style="width: 36px; height: 36px; border: 0; background: none; color: #45515f; display: grid; place-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path></svg></button></sc-if>
-    <div style="display: flex; align-items: center; gap: 9px; font-size: 13px; color: #515a65; flex: 1; min-width: 0; padding-left: 6px">
+  <header style="height: 64px; flex: none; box-sizing: border-box; border-bottom: 1px solid var(--l-dfe2e6); padding: 0 32px 0 24px; display: flex; align-items: center; gap: 12px; box-shadow: 0 1px 4px rgba(20,25,40,.06)">
+    <sc-if value="{{ sideClosed }}"><button type="button" aria-label="메뉴 펼치기" onClick="{{ toggleSide }}" style="width: 36px; height: 36px; border: 0; background: none; color: var(--t-45515f); display: grid; place-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path></svg></button></sc-if>
+    <div style="display: flex; align-items: center; gap: 9px; font-size: 13px; color: var(--t-515a65); flex: 1; min-width: 0; padding-left: 6px">
       <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
       <sc-for list="{{ crumbs }}" as="c">
         <span>/</span>
-        <sc-if value="{{ c.link }}"><button type="button" onClick="{{ c.go }}" style="border: 0; background: none; padding: 6px 0; font-size: 13px; color: #515a65">{{ c.label }}</button></sc-if>
+        <sc-if value="{{ c.link }}"><button type="button" onClick="{{ c.go }}" style="border: 0; background: none; padding: 6px 0; font-size: 13px; color: var(--t-515a65)">{{ c.label }}</button></sc-if>
         <sc-if value="{{ c.plain }}"><span style="color: {{ c.color }}; font-weight: {{ c.weight }}">{{ c.label }}</span></sc-if>
       </sc-for>
     </div>
-    <div style="width: 36px; height: 36px; border-radius: 50%; background: #f1eafd; color: #7a2fec; display: grid; place-items: center"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg></div>
-    <div style="text-align: right; line-height: 1.3; white-space: nowrap"><div style="font-size: 13px; font-weight: 600">관리자</div><div style="font-size: 11px; color: #515a65">병원관리자</div></div>
-    <div style="width: 1px; height: 36px; background: #cfd3d9"></div>
+    <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--b-f1eafd); color: var(--t-7a2fec); display: grid; place-items: center"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg></div>
+    <div style="text-align: right; line-height: 1.3; white-space: nowrap"><div style="font-size: 13px; font-weight: 600">관리자</div><div style="font-size: 11px; color: var(--t-515a65)">병원관리자</div></div>
+    <div style="width: 1px; height: 36px; background: var(--b-cfd3d9)"></div>
     <sc-for list="{{ tools }}" as="t">
-      <button type="button" aria-label="{{ t.label }}" onClick="{{ outOfScope }}" style="width: 36px; height: 36px; flex: none; border: 1px solid #cfd3d9; border-radius: 50%; background: #ffffff; color: #45515f; display: grid; place-items: center; padding: 0"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ t.d }}"></path></svg></button>
+      <button type="button" aria-label="{{ t.label }}" onClick="{{ t.go }}" style="width: 36px; height: 36px; flex: none; border: 1px solid var(--l-cfd3d9); border-radius: 50%; background: var(--b-ffffff); color: var(--t-45515f); display: grid; place-items: center; padding: 0"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ t.d }}"></path></svg></button>
     </sc-for>
   </header>
 
   <main class="px-main" style="flex: 1; min-height: 0; overflow-y: auto; padding: 46px 32px 48px 24px">
 
   <sc-if value="{{ isHome }}">
-    <h1 style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 600; color: #191f28">{{ setName }}</h1>
-    <p style="margin: 14px 0 0; font-size: 15.75px; color: #515a65">병원 운영에 필요한 기준을 한곳에서 확인하고 변경합니다.</p>
+    <h1 style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 600; color: var(--t-191f28)">{{ setName }}</h1>
+    <p style="margin: 14px 0 0; font-size: 15.75px; color: var(--t-515a65)">병원 운영에 필요한 기준을 한곳에서 확인하고 변경합니다.</p>
     <div style="margin-top: 34px; display: flex; flex-direction: column; gap: 34px">
       <sc-for list="{{ groups }}" as="g">
         <section>
-          <h2 style="margin: 0; font-size: 17px; font-weight: 600; color: #191f28">{{ g.title }}</h2>
-          <p style="margin: 5px 0 12px; font-size: 13px; color: #515a65">{{ g.desc }}</p>
-          <div style="border: 1px solid #cfd3d9; border-radius: 12px; overflow: hidden">
+          <h2 style="margin: 0; font-size: 17px; font-weight: 600; color: var(--t-191f28)">{{ g.title }}</h2>
+          <p style="margin: 5px 0 12px; font-size: 13px; color: var(--t-515a65)">{{ g.desc }}</p>
+          <div style="border: 1px solid var(--l-cfd3d9); border-radius: 12px; overflow: hidden">
             <sc-for list="{{ g.items }}" as="i">
-              <button type="button" class="px-nav" onClick="{{ i.go }}" style="width: 100%; min-height: 76px; border: 0; border-top: 1px solid {{ i.line }}; background: #ffffff; padding: 14px 20px; display: flex; align-items: center; gap: 16px; text-align: left; color: #222325">
-                <span style="width: 42px; height: 42px; flex: none; border-radius: 10px; background: #f1eafd; color: #7a2fec; display: grid; place-items: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ i.d }}"></path></svg></span>
-                <span style="flex: 1; min-width: 0"><span style="display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600">{{ i.label }}<sc-if value="{{ i.sample }}"><span style="font-size: 11px; font-weight: 600; color: #7a5200; background: #fdf0d2; border-radius: 99px; padding: 1px 8px">예시</span></sc-if></span><span style="display: block; margin-top: 3px; font-size: 13px; color: #515a65; word-break: keep-all">{{ i.desc }}</span></span>
-                <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#5d6875" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="m9 18 6-6-6-6"></path></svg>
+              <button type="button" class="px-nav" onClick="{{ i.go }}" style="width: 100%; min-height: 76px; border: 0; border-top: 1px solid {{ i.line }}; background: var(--b-ffffff); padding: 14px 20px; display: flex; align-items: center; gap: 16px; text-align: left; color: var(--t-222325)">
+                <span style="width: 42px; height: 42px; flex: none; border-radius: 10px; background: var(--b-f1eafd); color: var(--t-7a2fec); display: grid; place-items: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ i.d }}"></path></svg></span>
+                <span style="flex: 1; min-width: 0"><span style="display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600">{{ i.label }}<sc-if value="{{ i.sample }}"><span style="font-size: 11px; font-weight: 600; color: var(--t-7a5200); background: var(--b-fdf0d2); border-radius: 99px; padding: 1px 8px">예시</span></sc-if></span><span style="display: block; margin-top: 3px; font-size: 13px; color: var(--t-515a65); word-break: keep-all">{{ i.desc }}</span></span>
+                <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--t-5d6875)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="m9 18 6-6-6-6"></path></svg>
               </button>
             </sc-for>
           </div>
@@ -127,20 +135,20 @@ header span,header button{white-space:nowrap}
   </sc-if>
 
   <sc-if value="{{ isAge }}">
-    <button type="button" onClick="{{ goHome }}" style="border: 0; background: none; padding: 0; height: 32px; margin-top: -14px; display: flex; align-items: center; gap: 5px; font-size: 13.5px; font-weight: 600; color: #6420c9"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>{{ setName }} 목록</button>
-    <h1 style="margin: 8px 0 0; font-size: 28px; line-height: 1.2; font-weight: 600; color: #191f28">연령대 설정</h1>
+    <button type="button" onClick="{{ goHome }}" style="border: 0; background: none; padding: 0; height: 32px; margin-top: -14px; display: flex; align-items: center; gap: 5px; font-size: 13.5px; font-weight: 600; color: var(--t-6420c9)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>{{ setName }} 목록</button>
+    <h1 style="margin: 8px 0 0; font-size: 28px; line-height: 1.2; font-weight: 600; color: var(--t-191f28)">연령대 설정</h1>
     
     <sc-if value="{{ isSimple }}">
-    <p style="margin: 14px 0 0; font-size: 15.75px; color: #515a65; word-break: keep-all">환자경험평가 통계와 VOC 통계에 적용되는 연령대 기준을 관리합니다.</p>
+    <p style="margin: 14px 0 0; font-size: 15.75px; color: var(--t-515a65); word-break: keep-all">환자경험평가 통계와 VOC 통계에 적용되는 연령대 기준을 관리합니다.</p>
     <section style="margin-top: 34px; max-width: 760px">
-      <h2 style="margin: 0; font-size: 17px; font-weight: 600; color: #191f28">연령대 구성</h2>
-      <p style="margin: 6px 0 18px; font-size: 13.5px; color: #515a65; word-break: keep-all">통계에 사용할 연령 구간과 연령대 이름을 설정합니다.</p>
+      <h2 style="margin: 0; font-size: 17px; font-weight: 600; color: var(--t-191f28)">연령대 구성</h2>
+      <p style="margin: 6px 0 18px; font-size: 13.5px; color: var(--t-515a65); word-break: keep-all">통계에 사용할 연령 구간과 연령대 이름을 설정합니다.</p>
       <div style="overflow-x: auto">
       <table class="px-t" style="width: 100%; min-width: 600px; font-size: 15px">
         <thead><tr>
-          <th scope="col" style="width: 32%; height: 48px; padding: 0 0 0 20px; background: #f8fafc; font-weight: 600; font-size: 14px; color: #45515f; text-align: left">연령 구간</th>
-          <th scope="col" style="width: 56%; background: #f8fafc; font-weight: 600; font-size: 14px; color: #45515f; text-align: left">연령대</th>
-          <th scope="col" style="width: 12%; background: #f8fafc"><br/></th>
+          <th scope="col" style="width: 32%; height: 48px; padding: 0 0 0 20px; background: var(--b-f8fafc); font-weight: 600; font-size: 14px; color: var(--t-45515f); text-align: left">연령 구간</th>
+          <th scope="col" style="width: 56%; background: var(--b-f8fafc); font-weight: 600; font-size: 14px; color: var(--t-45515f); text-align: left">연령대</th>
+          <th scope="col" style="width: 12%; background: var(--b-f8fafc)"><br/></th>
         </tr></thead>
         <tbody>
         <sc-for list="{{ rows }}" as="r">
@@ -149,19 +157,19 @@ header span,header button{white-space:nowrap}
               <div style="display: flex; align-items: center; gap: 8px">
                 <span style="width: 68px; display: flex; align-items: center; gap: 6px">
                   <sc-if value="{{ r.fixed }}"><span style="padding-left: 8px">0세</span></sc-if>
-                  <sc-if value="{{ r.editable }}"><input type="text" inputmode="numeric" maxlength="2" aria-label="{{ r.aria }}" aria-invalid="{{ r.bad }}" value="{{ r.s }}" onChange="{{ r.edit }}" onBlur="{{ commit }}" onKeyDown="{{ enter }}" style="box-sizing: border-box; width: 46px; height: 40px; border: 1px solid {{ r.line }}; border-radius: 10px; padding: 0; text-align: center; font-size: 15px; color: #222325; background: #ffffff"/><span>세</span></sc-if>
+                  <sc-if value="{{ r.editable }}"><input type="text" inputmode="numeric" maxlength="2" aria-label="{{ r.aria }}" aria-invalid="{{ r.bad }}" value="{{ r.s }}" onChange="{{ r.edit }}" onBlur="{{ commit }}" onKeyDown="{{ enter }}" style="box-sizing: border-box; width: 46px; height: 40px; border: 1px solid {{ r.line }}; border-radius: 10px; padding: 0; text-align: center; font-size: 15px; color: var(--t-222325); background: var(--b-ffffff)"/><span>세</span></sc-if>
                 </span>
-                <span style="width: 14px; text-align: center; color: #515a65">~</span>
-                <sc-if value="{{ r.endEditable }}"><input type="text" inputmode="numeric" maxlength="2" aria-label="{{ r.endAria }}" aria-invalid="{{ r.endBad }}" value="{{ r.end }}" onChange="{{ r.endEdit }}" onBlur="{{ commit }}" onKeyDown="{{ enter }}" style="box-sizing: border-box; width: 46px; height: 40px; border: 1px solid {{ r.endLine }}; border-radius: 10px; padding: 0; text-align: center; font-size: 15px; color: #222325; background: #ffffff"/><span>세</span></sc-if>
-                <sc-if value="{{ r.open }}"><span style="padding-left: 8px; color: #515a65">제한 없음</span></sc-if>
+                <span style="width: 14px; text-align: center; color: var(--t-515a65)">~</span>
+                <sc-if value="{{ r.endEditable }}"><input type="text" inputmode="numeric" maxlength="2" aria-label="{{ r.endAria }}" aria-invalid="{{ r.endBad }}" value="{{ r.end }}" onChange="{{ r.endEdit }}" onBlur="{{ commit }}" onKeyDown="{{ enter }}" style="box-sizing: border-box; width: 46px; height: 40px; border: 1px solid {{ r.endLine }}; border-radius: 10px; padding: 0; text-align: center; font-size: 15px; color: var(--t-222325); background: var(--b-ffffff)"/><span>세</span></sc-if>
+                <sc-if value="{{ r.open }}"><span style="padding-left: 8px; color: var(--t-515a65)">제한 없음</span></sc-if>
               </div>
-              <sc-if value="{{ r.bad }}"><div style="font-size: 12.5px; color: #c02b3f; padding-bottom: 7px">시작 나이: {{ r.err }}</div></sc-if>
-              <sc-if value="{{ r.endBad }}"><div style="font-size: 12.5px; color: #c02b3f; padding-bottom: 7px">종료 나이: {{ r.endErr }}</div></sc-if>
+              <sc-if value="{{ r.bad }}"><div style="font-size: 12.5px; color: var(--t-c02b3f); padding-bottom: 7px">시작 나이: {{ r.err }}</div></sc-if>
+              <sc-if value="{{ r.endBad }}"><div style="font-size: 12.5px; color: var(--t-c02b3f); padding-bottom: 7px">종료 나이: {{ r.endErr }}</div></sc-if>
             </td>
             <td>
-              <sc-if value="{{ r.named }}"><input type="text" maxlength="10" aria-label="{{ r.nameAria }}" aria-invalid="{{ r.nameBad }}" value="{{ r.name }}" onChange="{{ r.nameEdit }}" onBlur="{{ r.nameDone }}" onKeyDown="{{ enter }}" style="box-sizing: border-box; width: 170px; max-width: 100%; height: 40px; border: 1px solid {{ r.nameLine }}; border-radius: 10px; padding: 0 13px; font-size: 15px; font-weight: 600; color: #222325; background: #ffffff"/></sc-if>
+              <sc-if value="{{ r.named }}"><input type="text" maxlength="10" aria-label="{{ r.nameAria }}" aria-invalid="{{ r.nameBad }}" value="{{ r.name }}" onChange="{{ r.nameEdit }}" onBlur="{{ r.nameDone }}" onKeyDown="{{ enter }}" style="box-sizing: border-box; width: 170px; max-width: 100%; height: 40px; border: 1px solid {{ r.nameLine }}; border-radius: 10px; padding: 0 13px; font-size: 15px; font-weight: 600; color: var(--t-222325); background: var(--b-ffffff)"/></sc-if>
               <sc-if value="{{ r.unnamed }}"><span style="padding-left: 14px; font-weight: 600">-</span></sc-if>
-              <sc-if value="{{ r.nameBad }}"><div style="margin-top: 3px; font-size: 12.5px; color: #c02b3f">이미 사용 중인 이름입니다.</div></sc-if>
+              <sc-if value="{{ r.nameBad }}"><div style="margin-top: 3px; font-size: 12.5px; color: var(--t-c02b3f)">이미 사용 중인 이름입니다.</div></sc-if>
             </td>
             <td style="text-align: right">
               <sc-if value="{{ r.editable }}"><button type="button" aria-label="{{ r.delAria }}" disabled="{{ r.delOff }}" onClick="{{ r.del }}" style="height: 44px; padding: 0 14px; border: 0; background: none; color: {{ r.delColor }}; font-size: 13.5px; font-weight: 500">삭제</button></sc-if>
@@ -171,18 +179,18 @@ header span,header button{white-space:nowrap}
         </tbody>
       </table>
       </div>
-      <sc-if value="{{ mixed }}"><p style="margin: 12px 0 0; font-size: 13px; color: #515a65; word-break: keep-all">10세 단위로 나뉘지 않는 연령대는 나이로 표기됩니다.</p></sc-if>
+      <sc-if value="{{ mixed }}"><p style="margin: 12px 0 0; font-size: 13px; color: var(--t-515a65); word-break: keep-all">10세 단위로 나뉘지 않는 연령대는 나이로 표기됩니다.</p></sc-if>
       <div style="margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px">
-        <button type="button" onClick="{{ openAdd }}" disabled="{{ addOff }}" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid {{ addBg }}; background: #ffffff; color: {{ addBg }}; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 7px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>연령대 추가</button>
-        <button type="button" onClick="{{ reset }}" style="height: 44px; padding: 0 6px; border: 0; background: none; color: #515a65; font-size: 13.5px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px">기본값으로 되돌리기</button>
+        <button type="button" onClick="{{ openAdd }}" disabled="{{ addOff }}" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid {{ addBg }}; background: var(--b-ffffff); color: {{ addBg }}; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 7px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>연령대 추가</button>
+        <button type="button" onClick="{{ reset }}" style="height: 44px; padding: 0 6px; border: 0; background: none; color: var(--t-515a65); font-size: 13.5px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px">기본값으로 되돌리기</button>
       </div>
       <div role="radiogroup" aria-label="통계 표기 방식" style="margin-top: 24px">
-        <div style="margin-bottom: 8px; font-size: 14px; color: #45515f">통계 표기 방식</div>
+        <div style="margin-bottom: 8px; font-size: 14px; color: var(--t-45515f)">통계 표기 방식</div>
         <div style="display: flex; flex-wrap: wrap; gap: 10px">
           <sc-for list="{{ names }}" as="o">
             <label style="flex: 1 1 300px; min-width: 0; box-sizing: border-box; min-height: 48px; padding: 12px 16px; border: 1px solid {{ o.line }}; border-radius: 10px; background: {{ o.bg }}; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; font-size: 14.5px; cursor: pointer">
               <input type="radio" name="{{ o.group }}" checked="{{ o.on }}" onChange="{{ o.pick }}" style="margin: 0; width: 16px; height: 16px; flex: none; accent-color: #7a2fec"/>
-              <span style="font-weight: 600">{{ o.label }}</span><span style="font-size: 13.5px; color: #515a65">{{ o.example }}</span>
+              <span style="font-weight: 600">{{ o.label }}</span><span style="font-size: 13.5px; color: var(--t-515a65)">{{ o.example }}</span>
             </label>
           </sc-for>
         </div>
@@ -193,79 +201,79 @@ header span,header button{white-space:nowrap}
   </sc-if>
 
   <sc-if value="{{ isVset }}">
-    <button type="button" onClick="{{ goHome }}" style="border: 0; background: none; padding: 0; height: 32px; margin: -14px 0 8px; display: flex; align-items: center; gap: 5px; font-size: 13.5px; font-weight: 600; color: #6420c9"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>{{ setName }} 목록</button>
-    <h1 style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 600; color: #191f28">VOC 설정</h1>
-    <p style="margin: 14px 0 0; font-size: 15.75px; color: #515a65; word-break: keep-all">VOC 운영에 필요한 기준을 관리합니다.</p>
+    <button type="button" onClick="{{ goHome }}" style="border: 0; background: none; padding: 0; height: 32px; margin: -14px 0 8px; display: flex; align-items: center; gap: 5px; font-size: 13.5px; font-weight: 600; color: var(--t-6420c9)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>{{ setName }} 목록</button>
+    <h1 style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 600; color: var(--t-191f28)">VOC 설정</h1>
+    <p style="margin: 14px 0 0; font-size: 15.75px; color: var(--t-515a65); word-break: keep-all">VOC 운영에 필요한 기준을 관리합니다.</p>
     <section style="margin-top: 34px">
-      <h2 style="margin: 0; font-size: 17px; font-weight: 600; color: #191f28">제출 조건</h2>
-      <p style="margin: 6px 0 18px; font-size: 13.5px; color: #515a65; word-break: keep-all">환자와 보호자의 VOC 제출 기준을 설정합니다.</p>
+      <h2 style="margin: 0; font-size: 17px; font-weight: 600; color: var(--t-191f28)">제출 조건</h2>
+      <p style="margin: 6px 0 18px; font-size: 13.5px; color: var(--t-515a65); word-break: keep-all">환자와 보호자의 VOC 제출 기준을 설정합니다.</p>
       <div style="max-width: 720px; display: flex; flex-wrap: wrap; gap: 16px">
-            <label style="flex: 0 1 229px; min-width: 180px; font-size: 14px; color: #45515f">대상<select value="{{ vocWho }}" onChange="{{ vocWhoEdit }}" style="display: block; box-sizing: border-box; width: 100%; height: 42px; margin-top: 8px; border: 1px solid #b9bfc8; border-radius: 9px; padding: 0 12px; font-family: inherit; font-size: 14px; font-weight: 500; color: #222325; background: #ffffff"><option value="전체">전체</option><option value="환자만">환자만</option><option value="보호자만">보호자만</option></select></label>
-            <label style="flex: 0 1 229px; min-width: 180px; font-size: 14px; color: #45515f">퇴원 후 제출 기간<select value="{{ vocEnd }}" onChange="{{ vocEndEdit }}" style="display: block; box-sizing: border-box; width: 100%; height: 42px; margin-top: 8px; border: 1px solid #b9bfc8; border-radius: 9px; padding: 0 12px; font-family: inherit; font-size: 14px; font-weight: 500; color: #222325; background: #ffffff"><option value="퇴원 전까지">퇴원 전까지</option><option value="퇴원 후 3일">퇴원 후 3일</option><option value="퇴원 후 5일">퇴원 후 5일</option><option value="퇴원 후 7일">퇴원 후 7일</option><option value="기간 제한 없음">기간 제한 없음</option></select></label>
+            <label style="flex: 0 1 229px; min-width: 180px; font-size: 14px; color: var(--t-45515f)">대상<select value="{{ vocWho }}" onChange="{{ vocWhoEdit }}" style="display: block; box-sizing: border-box; width: 100%; height: 42px; margin-top: 8px; border: 1px solid var(--l-b9bfc8); border-radius: 9px; padding: 0 12px; font-family: inherit; font-size: 14px; font-weight: 500; color: var(--t-222325); background: var(--b-ffffff)"><option value="전체">전체</option><option value="환자만">환자만</option><option value="보호자만">보호자만</option></select></label>
+            <label style="flex: 0 1 229px; min-width: 180px; font-size: 14px; color: var(--t-45515f)">퇴원 후 제출 기간<select value="{{ vocEnd }}" onChange="{{ vocEndEdit }}" style="display: block; box-sizing: border-box; width: 100%; height: 42px; margin-top: 8px; border: 1px solid var(--l-b9bfc8); border-radius: 9px; padding: 0 12px; font-family: inherit; font-size: 14px; font-weight: 500; color: var(--t-222325); background: var(--b-ffffff)"><option value="퇴원 전까지">퇴원 전까지</option><option value="퇴원 후 3일">퇴원 후 3일</option><option value="퇴원 후 5일">퇴원 후 5일</option><option value="퇴원 후 7일">퇴원 후 7일</option><option value="기간 제한 없음">기간 제한 없음</option></select></label>
           </div>
-      <p style="margin: 16px 0 0; font-size: 13.5px; line-height: 1.7; color: #515a65; word-break: keep-all">제출 조건은 로그인한 사용자에게만 적용되며, 방문자(비로그인)에게는 적용되지 않습니다.</p>
+      <p style="margin: 16px 0 0; font-size: 13.5px; line-height: 1.7; color: var(--t-515a65); word-break: keep-all">제출 조건은 로그인한 사용자에게만 적용되며, 방문자(비로그인)에게는 적용되지 않습니다.</p>
     </section>
-    <section style="margin-top: 32px; border-top: 1px solid #cfd3d9; padding-top: 30px">
-      <h2 style="margin: 0; font-size: 17px; font-weight: 600; color: #191f28">채널 설정</h2>
-      <p style="margin: 6px 0 0; font-size: 13.5px; color: #515a65; word-break: keep-all">사용할 VOC 채널을 선택하세요. 병원에서 사용하는 채널을 직접 추가할 수도 있습니다.</p>
+    <section style="margin-top: 32px; border-top: 1px solid var(--l-cfd3d9); padding-top: 30px">
+      <h2 style="margin: 0; font-size: 17px; font-weight: 600; color: var(--t-191f28)">채널 설정</h2>
+      <p style="margin: 6px 0 0; font-size: 13.5px; color: var(--t-515a65); word-break: keep-all">사용할 VOC 채널을 선택하세요. 병원에서 사용하는 채널을 직접 추가할 수도 있습니다.</p>
       <div style="margin-top: 18px; max-width: 760px">
       <div style="overflow-x: auto">
       <table class="px-t" style="width: 100%; min-width: 330px; font-size: 15px">
         <thead><tr>
-          <th scope="col" style="padding: 0 0 0 20px; height: 48px; background: #f8fafc; font-weight: 600; font-size: 14px; color: #45515f; text-align: left">채널명</th>
-          <th scope="col" style="width: 100px; height: 48px; background: #f8fafc; font-weight: 600; font-size: 14px; color: #45515f; text-align: center">사용 여부</th>
-          <th scope="col" style="width: 130px; height: 48px; background: #f8fafc; font-weight: 600; font-size: 14px; color: #45515f"><br/></th>
+          <th scope="col" style="padding: 0 0 0 20px; height: 48px; background: var(--b-f8fafc); font-weight: 600; font-size: 14px; color: var(--t-45515f); text-align: left">채널명</th>
+          <th scope="col" style="width: 100px; height: 48px; background: var(--b-f8fafc); font-weight: 600; font-size: 14px; color: var(--t-45515f); text-align: center">사용 여부</th>
+          <th scope="col" style="width: 130px; height: 48px; background: var(--b-f8fafc); font-weight: 600; font-size: 14px; color: var(--t-45515f)"><br/></th>
         </tr></thead>
         <tbody>
         <sc-for list="{{ channels }}" as="c">
           <tr>
-            <td style="height: 60px; padding: 0 0 0 20px"><span style="display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; font-weight: 600">{{ c.name }}<sc-if value="{{ c.fixed }}"><span style="font-size: 12px; font-weight: 600; color: #45515f; background: #eceff4; border-radius: 99px; padding: 1px 9px">고정 채널</span></sc-if></span></td>
-            <td><button type="button" role="switch" aria-label="{{ c.swAria }}" aria-checked="{{ c.on }}" disabled="{{ c.fixed }}" onClick="{{ c.toggle }}" style="display: block; box-sizing: border-box; margin: 0 auto; width: 50px; height: 28px; border: 0; border-radius: 99px; padding: 0 0 0 {{ c.pad }}; background: {{ c.bg }}"><span style="display: block; width: 22px; height: 22px; border-radius: 50%; background: #ffffff"></span></button></td>
-            <td style="text-align: right; white-space: nowrap"><sc-if value="{{ c.free }}"><button type="button" aria-label="{{ c.editAria }}" onClick="{{ c.edit }}" style="height: 44px; padding: 0 14px; border: 0; background: none; color: #5d6875; font-size: 13.5px; font-weight: 500">수정</button><button type="button" aria-label="{{ c.delAria }}" onClick="{{ c.del }}" style="height: 44px; padding: 0 14px; border: 0; background: none; color: #5d6875; font-size: 13.5px; font-weight: 500">삭제</button></sc-if></td>
+            <td style="height: 60px; padding: 0 0 0 20px"><span style="display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; font-weight: 600">{{ c.name }}<sc-if value="{{ c.fixed }}"><span style="font-size: 12px; font-weight: 600; color: var(--t-45515f); background: var(--b-eceff4); border-radius: 99px; padding: 1px 9px">고정 채널</span></sc-if></span></td>
+            <td><button type="button" role="switch" aria-label="{{ c.swAria }}" aria-checked="{{ c.on }}" disabled="{{ c.fixed }}" onClick="{{ c.toggle }}" style="display: block; box-sizing: border-box; margin: 0 auto; width: 50px; height: 28px; border: 0; border-radius: 99px; padding: 0 0 0 {{ c.pad }}; background: {{ c.bg }}"><span style="display: block; width: 22px; height: 22px; border-radius: 50%; background: white"></span></button></td>
+            <td style="text-align: right; white-space: nowrap"><sc-if value="{{ c.free }}"><button type="button" aria-label="{{ c.editAria }}" onClick="{{ c.edit }}" style="height: 44px; padding: 0 14px; border: 0; background: none; color: var(--t-5d6875); font-size: 13.5px; font-weight: 500">수정</button><button type="button" aria-label="{{ c.delAria }}" onClick="{{ c.del }}" style="height: 44px; padding: 0 14px; border: 0; background: none; color: var(--t-5d6875); font-size: 13.5px; font-weight: 500">삭제</button></sc-if></td>
           </tr>
         </sc-for>
         </tbody>
       </table>
       </div>
-      <button type="button" onClick="{{ chAdd }}" style="margin-top: 14px; height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #7a2fec; background: #ffffff; color: #7a2fec; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 7px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>채널 추가</button>
+      <button type="button" onClick="{{ chAdd }}" style="margin-top: 14px; height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid var(--l-7a2fec); background: var(--b-ffffff); color: var(--t-7a2fec); font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 7px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>채널 추가</button>
       </div>
     </section>
   </sc-if>
 
   <sc-if value="{{ isKw }}">
-    <h1 style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 600; color: #191f28">키워드 관리</h1>
-    <p style="margin: 14px 0 0; font-size: 15.75px; color: #515a65; word-break: keep-all">환자가 VOC 제출 시 선택하는 메디통 표준 키워드와 병원 추가 키워드를 관리합니다.</p>
-    <div style="margin-top: 22px; background: #f3eefe; border-radius: 12px; padding: 13px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; color: #3c4551; word-break: keep-all"><span>접수 채널과 제출 조건은 환경 설정에서 변경할 수 있습니다.</span><button type="button" onClick="{{ goVset }}" style="border: 0; background: none; padding: 6px 0; color: #6420c9; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px">VOC 설정으로 이동</button></div>
+    <h1 style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 600; color: var(--t-191f28)">키워드 관리</h1>
+    <p style="margin: 14px 0 0; font-size: 15.75px; color: var(--t-515a65); word-break: keep-all">환자가 VOC 제출 시 선택하는 메디통 표준 키워드와 병원 추가 키워드를 관리합니다.</p>
+    <div style="margin-top: 22px; background: var(--b-f3eefe); border-radius: 12px; padding: 13px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; color: var(--t-3c4551); word-break: keep-all"><span>접수 채널과 제출 조건은 환경 설정에서 변경할 수 있습니다.</span><button type="button" onClick="{{ goVset }}" style="border: 0; background: none; padding: 6px 0; color: var(--t-6420c9); font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px">VOC 설정으로 이동</button></div>
       <div role="group" aria-label="VOC 키워드 카테고리" style="margin-top: 22px; display: flex; flex-wrap: wrap; gap: 9px">
         <sc-for list="{{ kwCats }}" as="b">
-          <button type="button" aria-pressed="{{ b.on }}" onClick="{{ b.pick }}" style="height: 41px; padding: 0 16px; border: 1px solid {{ b.line }}; border-radius: 99px; background: {{ b.bg }}; color: #222325; font-size: 13.5px; font-weight: 500">{{ b.label }}<span style="margin-left: 7px">{{ b.n }}</span></button>
+          <button type="button" aria-pressed="{{ b.on }}" onClick="{{ b.pick }}" style="height: 41px; padding: 0 16px; border: 1px solid {{ b.line }}; border-radius: 99px; background: {{ b.bg }}; color: var(--t-222325); font-size: 13.5px; font-weight: 500">{{ b.label }}<span style="margin-left: 7px">{{ b.n }}</span></button>
         </sc-for>
       </div>
       <div style="margin: 28px 0 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
-        <span style="font-size: 14px; color: #45515f">{{ kwCatName }} · <b style="font-weight: 600; color: #222325">{{ kwN }}</b>건</span>
+        <span style="font-size: 14px; color: var(--t-45515f)">{{ kwCatName }} · <b style="font-weight: 600; color: var(--t-222325)">{{ kwN }}</b>건</span>
         <sc-for list="{{ kwStates }}" as="b">
           <button type="button" aria-pressed="{{ b.on }}" onClick="{{ b.pick }}" style="height: 34px; padding: 0 10px; border: 0; border-radius: 6px; background: {{ b.bg }}; color: {{ b.color }}; font-size: 13.5px; font-weight: 500">{{ b.label }}<span style="margin-left: 7px">{{ b.n }}</span></button>
         </sc-for>
-        <button type="button" aria-label="새로고침" onClick="{{ vRefresh }}" style="width: 40px; height: 40px; border: 0; border-radius: 10px; background: none; color: #515a65; display: grid; place-items: center; padding: 0"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></svg></button>
+        <button type="button" aria-label="새로고침" onClick="{{ vRefresh }}" style="width: 40px; height: 40px; border: 0; border-radius: 10px; background: none; color: var(--t-515a65); display: grid; place-items: center; padding: 0"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></svg></button>
         <span style="flex: 1"></span>
-        <input type="text" aria-label="키워드 검색" placeholder="키워드 검색" value="{{ kwQ }}" onChange="{{ kwSearch }}" style="box-sizing: border-box; width: 260px; max-width: 100%; height: 44px; border: 0; border-radius: 99px; padding: 0 20px; background: #f3f4f8; font-size: 14px; color: #222325"/>
+        <input type="text" aria-label="키워드 검색" placeholder="키워드 검색" value="{{ kwQ }}" onChange="{{ kwSearch }}" style="box-sizing: border-box; width: 260px; max-width: 100%; height: 44px; border: 0; border-radius: 99px; padding: 0 20px; background: var(--b-f3f4f8); font-size: 14px; color: var(--t-222325)"/>
         <button type="button" onClick="{{ kwAdd }}" style="height: 40px; padding: 0 18px; border: 0; border-radius: 9px; background: #8b3dff; color: #ffffff; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>키워드 추가</button>
       </div>
       <sc-if value="{{ kwHasOwn }}">
       <section style="margin-bottom: 34px">
-        <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 14px"><h2 style="margin: 0; font-size: 14.5px; font-weight: 600; color: #191f28">병원 추가 키워드</h2><span style="flex: 1; font-size: 13px; color: #515a65">병원에서 직접 등록한 키워드입니다.</span><span style="font-size: 13.5px; color: #515a65">{{ kwOwnN }}건</span></div>
+        <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 14px"><h2 style="margin: 0; font-size: 14.5px; font-weight: 600; color: var(--t-191f28)">병원 추가 키워드</h2><span style="flex: 1; font-size: 13px; color: var(--t-515a65)">병원에서 직접 등록한 키워드입니다.</span><span style="font-size: 13.5px; color: var(--t-515a65)">{{ kwOwnN }}건</span></div>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 13px">
           <sc-for list="{{ kwOwn }}" as="k">
-            <div style="border: 1px solid #c6cbd6; border-radius: 9px; background: #ffffff; display: flex; align-items: flex-start; min-width: 0">
+            <div style="border: 1px solid var(--l-c6cbd6); border-radius: 9px; background: var(--b-ffffff); display: flex; align-items: flex-start; min-width: 0">
               <button type="button" aria-pressed="{{ k.on }}" onClick="{{ k.toggle }}" style="flex: 1; min-width: 0; border: 0; background: none; padding: 14px 18px; display: flex; align-items: flex-start; gap: 9px; text-align: left; color: {{ k.name_c }}">
                 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{ k.check }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 3px"><path d="M20 6 9 17l-5-5"></path></svg>
                 <span style="min-width: 0">
-                  <span style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 9px"><span style="font-size: 18px; font-weight: 600; line-height: 24px">{{ k.name }}</span><span style="font-size: 13px; color: #515a65">{{ k.cat }}</span></span>
-                  <span style="display: flex; gap: 9px; margin-top: 9px; font-size: 14px; line-height: 20px"><span style="flex: none; color: #515a65">긍정</span><span style="color: {{ k.pos_c }}">{{ k.pos }}</span></span>
-                  <span style="display: flex; gap: 9px; margin-top: 7px; font-size: 14px; line-height: 20px"><span style="flex: none; color: #515a65">부정</span><span style="color: {{ k.neg_c }}">{{ k.neg }}</span></span>
+                  <span style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 9px"><span style="font-size: 18px; font-weight: 600; line-height: 24px">{{ k.name }}</span><span style="font-size: 13px; color: var(--t-515a65)">{{ k.cat }}</span></span>
+                  <span style="display: flex; gap: 9px; margin-top: 9px; font-size: 14px; line-height: 20px"><span style="flex: none; color: var(--t-515a65)">긍정</span><span style="color: {{ k.pos_c }}">{{ k.pos }}</span></span>
+                  <span style="display: flex; gap: 9px; margin-top: 7px; font-size: 14px; line-height: 20px"><span style="flex: none; color: var(--t-515a65)">부정</span><span style="color: {{ k.neg_c }}">{{ k.neg }}</span></span>
                 </span>
               </button>
-              <div style="flex: none; display: flex; padding: 11px 12px 0 0"><button type="button" aria-label="{{ k.editAria }}" onClick="{{ k.edit }}" style="width: 40px; height: 40px; border: 0; border-radius: 10px; background: none; color: #515a65; display: grid; place-items: center; padding: 0"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"></path><path d="m15 5 4 4"></path></svg></button><button type="button" aria-label="{{ k.delAria }}" onClick="{{ k.del }}" style="width: 40px; height: 40px; border: 0; border-radius: 10px; background: none; color: #515a65; display: grid; place-items: center; padding: 0"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg></button></div>
+              <div style="flex: none; display: flex; padding: 11px 12px 0 0"><button type="button" aria-label="{{ k.editAria }}" onClick="{{ k.edit }}" style="width: 40px; height: 40px; border: 0; border-radius: 10px; background: none; color: var(--t-515a65); display: grid; place-items: center; padding: 0"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"></path><path d="m15 5 4 4"></path></svg></button><button type="button" aria-label="{{ k.delAria }}" onClick="{{ k.del }}" style="width: 40px; height: 40px; border: 0; border-radius: 10px; background: none; color: var(--t-515a65); display: grid; place-items: center; padding: 0"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg></button></div>
             </div>
           </sc-for>
         </div>
@@ -273,16 +281,16 @@ header span,header button{white-space:nowrap}
       </sc-if>
       <sc-if value="{{ kwHasStd }}">
       <section>
-        <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 14px"><h2 style="margin: 0; font-size: 14.5px; font-weight: 600; color: #191f28">메디통 표준 키워드</h2><span style="flex: 1; font-size: 13px; color: #515a65">메디통 표준 키워드는 활성 상태만 설정할 수 있습니다.</span><span style="font-size: 13.5px; color: #515a65">{{ kwStdN }}건</span></div>
+        <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 14px"><h2 style="margin: 0; font-size: 14.5px; font-weight: 600; color: var(--t-191f28)">메디통 표준 키워드</h2><span style="flex: 1; font-size: 13px; color: var(--t-515a65)">메디통 표준 키워드는 활성 상태만 설정할 수 있습니다.</span><span style="font-size: 13.5px; color: var(--t-515a65)">{{ kwStdN }}건</span></div>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 13px">
           <sc-for list="{{ kwStd }}" as="k">
-            <div style="border: 1px solid #c6cbd6; border-radius: 9px; background: #ffffff; display: flex; align-items: flex-start; min-width: 0">
+            <div style="border: 1px solid var(--l-c6cbd6); border-radius: 9px; background: var(--b-ffffff); display: flex; align-items: flex-start; min-width: 0">
               <button type="button" aria-pressed="{{ k.on }}" onClick="{{ k.toggle }}" style="flex: 1; min-width: 0; border: 0; background: none; padding: 14px 18px; display: flex; align-items: flex-start; gap: 9px; text-align: left; color: {{ k.name_c }}">
                 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{ k.check }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 3px"><path d="M20 6 9 17l-5-5"></path></svg>
                 <span style="min-width: 0">
-                  <span style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 9px"><span style="font-size: 18px; font-weight: 600; line-height: 24px">{{ k.name }}</span><span style="font-size: 13px; color: #515a65">{{ k.cat }}</span></span>
-                  <span style="display: flex; gap: 9px; margin-top: 9px; font-size: 14px; line-height: 20px"><span style="flex: none; color: #515a65">긍정</span><span style="color: {{ k.pos_c }}">{{ k.pos }}</span></span>
-                  <span style="display: flex; gap: 9px; margin-top: 7px; font-size: 14px; line-height: 20px"><span style="flex: none; color: #515a65">부정</span><span style="color: {{ k.neg_c }}">{{ k.neg }}</span></span>
+                  <span style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 9px"><span style="font-size: 18px; font-weight: 600; line-height: 24px">{{ k.name }}</span><span style="font-size: 13px; color: var(--t-515a65)">{{ k.cat }}</span></span>
+                  <span style="display: flex; gap: 9px; margin-top: 9px; font-size: 14px; line-height: 20px"><span style="flex: none; color: var(--t-515a65)">긍정</span><span style="color: {{ k.pos_c }}">{{ k.pos }}</span></span>
+                  <span style="display: flex; gap: 9px; margin-top: 7px; font-size: 14px; line-height: 20px"><span style="flex: none; color: var(--t-515a65)">부정</span><span style="color: {{ k.neg_c }}">{{ k.neg }}</span></span>
                 </span>
               </button>
             </div>
@@ -290,37 +298,37 @@ header span,header button{white-space:nowrap}
         </div>
       </section>
       </sc-if>
-      <sc-if value="{{ kwNone }}"><p style="margin: 40px 0; text-align: center; color: #515a65">조건에 맞는 키워드가 없습니다.</p></sc-if>
+      <sc-if value="{{ kwNone }}"><p style="margin: 40px 0; text-align: center; color: var(--t-515a65)">조건에 맞는 키워드가 없습니다.</p></sc-if>
   </sc-if>
 
   <sc-if value="{{ isSset }}">
-    <button type="button" onClick="{{ goHome }}" style="border: 0; background: none; padding: 0; height: 32px; margin: -14px 0 8px; display: flex; align-items: center; gap: 5px; font-size: 13.5px; font-weight: 600; color: #6420c9"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>{{ setName }} 목록</button>
-    <h1 style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 600; color: #191f28">설문 설정</h1>
-    <p style="margin: 14px 0 0; font-size: 15.75px; color: #515a65; word-break: keep-all">설문 운영에 필요한 기준을 관리합니다.</p>
+    <button type="button" onClick="{{ goHome }}" style="border: 0; background: none; padding: 0; height: 32px; margin: -14px 0 8px; display: flex; align-items: center; gap: 5px; font-size: 13.5px; font-weight: 600; color: var(--t-6420c9)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>{{ setName }} 목록</button>
+    <h1 style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 600; color: var(--t-191f28)">설문 설정</h1>
+    <p style="margin: 14px 0 0; font-size: 15.75px; color: var(--t-515a65); word-break: keep-all">설문 운영에 필요한 기준을 관리합니다.</p>
     <div style="margin-top: 34px"><section>
-          <h2 style="margin: 0; font-size: 17px; font-weight: 600; color: #191f28">제출 조건</h2>
-          <p style="margin: 6px 0 18px; font-size: 13.5px; color: #515a65; word-break: keep-all">환자와 보호자의 설문 제출 기준을 설정합니다.</p>
+          <h2 style="margin: 0; font-size: 17px; font-weight: 600; color: var(--t-191f28)">제출 조건</h2>
+          <p style="margin: 6px 0 18px; font-size: 13.5px; color: var(--t-515a65); word-break: keep-all">환자와 보호자의 설문 제출 기준을 설정합니다.</p>
           <div style="max-width: 720px; display: flex; flex-wrap: wrap; gap: 16px">
-            <label style="flex: 0 1 229px; min-width: 180px; font-size: 14px; color: #45515f">대상<select value="{{ svWho }}" onChange="{{ svWhoEdit }}" style="display: block; box-sizing: border-box; width: 100%; height: 42px; margin-top: 8px; border: 1px solid #b9bfc8; border-radius: 9px; padding: 0 12px; font-family: inherit; font-size: 14px; font-weight: 500; color: #222325; background: #ffffff"><option value="전체">전체</option><option value="환자만">환자만</option><option value="보호자만">보호자만</option></select></label>
-            <label style="flex: 0 1 229px; min-width: 180px; font-size: 14px; color: #45515f">퇴원 후 제출 기간<select value="{{ svEnd }}" onChange="{{ svEndEdit }}" style="display: block; box-sizing: border-box; width: 100%; height: 42px; margin-top: 8px; border: 1px solid #b9bfc8; border-radius: 9px; padding: 0 12px; font-family: inherit; font-size: 14px; font-weight: 500; color: #222325; background: #ffffff"><option value="퇴원 전까지">퇴원 전까지</option><option value="퇴원 후 3일">퇴원 후 3일</option><option value="퇴원 후 5일">퇴원 후 5일</option><option value="퇴원 후 7일">퇴원 후 7일</option><option value="기간 제한 없음">기간 제한 없음</option></select></label>
-            <label style="flex: 0 1 229px; min-width: 180px; font-size: 14px; color: #45515f">제출 가능 횟수<select value="{{ svCnt }}" onChange="{{ svCntEdit }}" style="display: block; box-sizing: border-box; width: 100%; height: 42px; margin-top: 8px; border: 1px solid #b9bfc8; border-radius: 9px; padding: 0 12px; font-family: inherit; font-size: 14px; font-weight: 500; color: #222325; background: #ffffff"><option value="1회">1회</option><option value="2회">2회</option><option value="3회">3회</option></select></label>
+            <label style="flex: 0 1 229px; min-width: 180px; font-size: 14px; color: var(--t-45515f)">대상<select value="{{ svWho }}" onChange="{{ svWhoEdit }}" style="display: block; box-sizing: border-box; width: 100%; height: 42px; margin-top: 8px; border: 1px solid var(--l-b9bfc8); border-radius: 9px; padding: 0 12px; font-family: inherit; font-size: 14px; font-weight: 500; color: var(--t-222325); background: var(--b-ffffff)"><option value="전체">전체</option><option value="환자만">환자만</option><option value="보호자만">보호자만</option></select></label>
+            <label style="flex: 0 1 229px; min-width: 180px; font-size: 14px; color: var(--t-45515f)">퇴원 후 제출 기간<select value="{{ svEnd }}" onChange="{{ svEndEdit }}" style="display: block; box-sizing: border-box; width: 100%; height: 42px; margin-top: 8px; border: 1px solid var(--l-b9bfc8); border-radius: 9px; padding: 0 12px; font-family: inherit; font-size: 14px; font-weight: 500; color: var(--t-222325); background: var(--b-ffffff)"><option value="퇴원 전까지">퇴원 전까지</option><option value="퇴원 후 3일">퇴원 후 3일</option><option value="퇴원 후 5일">퇴원 후 5일</option><option value="퇴원 후 7일">퇴원 후 7일</option><option value="기간 제한 없음">기간 제한 없음</option></select></label>
+            <label style="flex: 0 1 229px; min-width: 180px; font-size: 14px; color: var(--t-45515f)">제출 가능 횟수<select value="{{ svCnt }}" onChange="{{ svCntEdit }}" style="display: block; box-sizing: border-box; width: 100%; height: 42px; margin-top: 8px; border: 1px solid var(--l-b9bfc8); border-radius: 9px; padding: 0 12px; font-family: inherit; font-size: 14px; font-weight: 500; color: var(--t-222325); background: var(--b-ffffff)"><option value="1회">1회</option><option value="2회">2회</option><option value="3회">3회</option></select></label>
           </div>
-          <p style="margin: 16px 0 0; font-size: 13.5px; line-height: 1.7; color: #515a65; word-break: keep-all">제출 조건은 로그인한 사용자에게만 적용되며, 방문자(비로그인)에게는 적용되지 않습니다.</p>
+          <p style="margin: 16px 0 0; font-size: 13.5px; line-height: 1.7; color: var(--t-515a65); word-break: keep-all">제출 조건은 로그인한 사용자에게만 적용되며, 방문자(비로그인)에게는 적용되지 않습니다.</p>
         </section></div>
   </sc-if>
 
   <sc-if value="{{ isSlist }}">
-    <h1 style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 600; color: #191f28">설문 관리</h1>
-    <p style="margin: 14px 0 0; font-size: 15.75px; color: #515a65; word-break: keep-all">배포된 환자경험평가 설문과 회차, 문항 구성을 관리합니다.</p>
-    <div style="margin: 40px 0 18px; font-size: 14px; color: #45515f">총 <b style="font-weight: 600; color: #222325">{{ svTotal }}</b>건</div>
+    <h1 style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 600; color: var(--t-191f28)">설문 관리</h1>
+    <p style="margin: 14px 0 0; font-size: 15.75px; color: var(--t-515a65); word-break: keep-all">배포된 환자경험평가 설문과 회차, 문항 구성을 관리합니다.</p>
+    <div style="margin: 40px 0 18px; font-size: 14px; color: var(--t-45515f)">총 <b style="font-weight: 600; color: var(--t-222325)">{{ svTotal }}</b>건</div>
     <div style="overflow-x: auto">
     <table class="px-t" style="width: 100%; min-width: 860px; font-size: 14px">
-      <thead><tr><th scope="col" style="width: 68px; padding: 0 0 0 9px; height: 44px; background: #f8fafc; font-weight: 600; font-size: 14px; color: #45515f; text-align: left">번호</th><th scope="col" style="height: 44px; background: #f8fafc; font-weight: 600; font-size: 14px; color: #45515f; text-align: left">설문명</th><th scope="col" style="width: 90px; height: 44px; background: #f8fafc; font-weight: 600; font-size: 14px; color: #45515f; text-align: left">연도</th><th scope="col" style="width: 80px; height: 44px; background: #f8fafc; font-weight: 600; font-size: 14px; color: #45515f; text-align: left">차수</th><th scope="col" style="width: 210px; height: 44px; background: #f8fafc; font-weight: 600; font-size: 14px; color: #45515f; text-align: left">설문 기간</th><th scope="col" style="width: 86px; height: 44px; background: #f8fafc; font-weight: 600; font-size: 14px; color: #45515f; text-align: left">문항 수</th><th scope="col" style="width: 86px; height: 44px; background: #f8fafc; font-weight: 600; font-size: 14px; color: #45515f; text-align: left">상태</th><th scope="col" style="width: 80px; height: 44px; background: #f8fafc; font-weight: 600; font-size: 14px; color: #45515f; text-align: left">관리</th></tr></thead>
+      <thead><tr><th scope="col" style="width: 68px; padding: 0 0 0 9px; height: 44px; background: var(--b-f8fafc); font-weight: 600; font-size: 14px; color: var(--t-45515f); text-align: left">번호</th><th scope="col" style="height: 44px; background: var(--b-f8fafc); font-weight: 600; font-size: 14px; color: var(--t-45515f); text-align: left">설문명</th><th scope="col" style="width: 90px; height: 44px; background: var(--b-f8fafc); font-weight: 600; font-size: 14px; color: var(--t-45515f); text-align: left">연도</th><th scope="col" style="width: 80px; height: 44px; background: var(--b-f8fafc); font-weight: 600; font-size: 14px; color: var(--t-45515f); text-align: left">차수</th><th scope="col" style="width: 210px; height: 44px; background: var(--b-f8fafc); font-weight: 600; font-size: 14px; color: var(--t-45515f); text-align: left">설문 기간</th><th scope="col" style="width: 86px; height: 44px; background: var(--b-f8fafc); font-weight: 600; font-size: 14px; color: var(--t-45515f); text-align: left">문항 수</th><th scope="col" style="width: 86px; height: 44px; background: var(--b-f8fafc); font-weight: 600; font-size: 14px; color: var(--t-45515f); text-align: left">상태</th><th scope="col" style="width: 80px; height: 44px; background: var(--b-f8fafc); font-weight: 600; font-size: 14px; color: var(--t-45515f); text-align: left">관리</th></tr></thead>
       <tbody>
       <sc-for list="{{ surveys }}" as="v">
-        <tr><td style="height: 50px; padding: 0 0 0 9px; color: #6420c9">{{ v.no }}</td><td style="font-weight: 500">{{ v.name }}</td><td style="color: #45515f">{{ v.year }}</td><td style="color: #45515f">{{ v.round }}</td><td style="color: #45515f">{{ v.term }}</td><td style="color: #45515f">{{ v.q }}</td>
+        <tr><td style="height: 50px; padding: 0 0 0 9px; color: var(--t-6420c9)">{{ v.no }}</td><td style="font-weight: 500">{{ v.name }}</td><td style="color: var(--t-45515f)">{{ v.year }}</td><td style="color: var(--t-45515f)">{{ v.round }}</td><td style="color: var(--t-45515f)">{{ v.term }}</td><td style="color: var(--t-45515f)">{{ v.q }}</td>
           <td><span style="display: inline-block; border: 1px solid {{ v.line }}; border-radius: 99px; background: {{ v.bg }}; color: {{ v.color }}; padding: 1px 11px; font-size: 12px; font-weight: 600">{{ v.state }}</span></td>
-          <td><button type="button" aria-label="{{ v.aria }}" onClick="{{ v.go }}" style="width: 40px; height: 40px; border: 0; border-radius: 10px; background: none; color: #515a65; display: grid; place-items: center; padding: 0"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ gear }}"></path></svg></button></td></tr>
+          <td><button type="button" aria-label="{{ v.aria }}" onClick="{{ v.go }}" style="width: 40px; height: 40px; border: 0; border-radius: 10px; background: none; color: var(--t-515a65); display: grid; place-items: center; padding: 0"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ gear }}"></path></svg></button></td></tr>
       </sc-for>
       </tbody>
     </table>
@@ -328,15 +336,15 @@ header span,header button{white-space:nowrap}
   </sc-if>
 
   <sc-if value="{{ isSdet }}">
-    <button type="button" onClick="{{ goSlist }}" style="border: 0; background: none; padding: 0; height: 32px; margin: -14px 0 8px; display: flex; align-items: center; gap: 5px; font-size: 13.5px; font-weight: 600; color: #6420c9"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>설문 목록</button>
-    <h1 style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 600; color: #191f28">{{ svName }}</h1>
-    <p style="margin: 14px 0 0; font-size: 15.75px; color: #515a65; word-break: keep-all">설문 기본 정보를 확인합니다.</p>
-    <div style="margin-top: 26px; border-top: 1px solid #cfd3d9; padding-top: 30px">
-      <h2 style="margin: 0; font-size: 17px; font-weight: 600; color: #191f28">설문 기본 정보</h2>
-      <p style="margin: 6px 0 18px; font-size: 13.5px; color: #515a65">확인용 정보이며 수정할 수 없습니다.</p>
-      <dl style="margin: 0; max-width: 720px; box-sizing: border-box; background: #f8fafc; border-radius: 10px; padding: 8px 20px">
+    <button type="button" onClick="{{ goSlist }}" style="border: 0; background: none; padding: 0; height: 32px; margin: -14px 0 8px; display: flex; align-items: center; gap: 5px; font-size: 13.5px; font-weight: 600; color: var(--t-6420c9)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>설문 목록</button>
+    <h1 style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 600; color: var(--t-191f28)">{{ svName }}</h1>
+    <p style="margin: 14px 0 0; font-size: 15.75px; color: var(--t-515a65); word-break: keep-all">설문 기본 정보를 확인합니다.</p>
+    <div style="margin-top: 26px; border-top: 1px solid var(--l-cfd3d9); padding-top: 30px">
+      <h2 style="margin: 0; font-size: 17px; font-weight: 600; color: var(--t-191f28)">설문 기본 정보</h2>
+      <p style="margin: 6px 0 18px; font-size: 13.5px; color: var(--t-515a65)">확인용 정보이며 수정할 수 없습니다.</p>
+      <dl style="margin: 0; max-width: 720px; box-sizing: border-box; background: var(--b-f8fafc); border-radius: 10px; padding: 8px 20px">
         <sc-for list="{{ svInfo }}" as="f">
-          <div style="display: flex; gap: 16px; padding: 11px 0; font-size: 14px"><dt style="flex: none; width: 130px; color: #515a65">{{ f.k }}</dt><dd style="margin: 0; font-weight: 500">{{ f.v }}</dd></div>
+          <div style="display: flex; gap: 16px; padding: 11px 0; font-size: 14px"><dt style="flex: none; width: 130px; color: var(--t-515a65)">{{ f.k }}</dt><dd style="margin: 0; font-weight: 500">{{ f.v }}</dd></div>
         </sc-for>
       </dl>
     </div>
@@ -344,16 +352,16 @@ header span,header button{white-space:nowrap}
 
   <sc-if value="{{ isStat }}">
     <div style="padding: 0 0 0 20px">
-      <h1 style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 600; color: #191f28">{{ statTitle }}</h1>
-      <p style="margin: 14px 0 0; font-size: 15.75px; color: #515a65">{{ statDesc }}</p>
-      <div style="margin-top: 20px; border: 1px solid #cfd3d9; border-radius: 14px; padding: 14px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+      <h1 style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 600; color: var(--t-191f28)">{{ statTitle }}</h1>
+      <p style="margin: 14px 0 0; font-size: 15.75px; color: var(--t-515a65)">{{ statDesc }}</p>
+      <div style="margin-top: 20px; border: 1px solid var(--l-cfd3d9); border-radius: 14px; padding: 14px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
         <sc-for list="{{ filters }}" as="f">
-          <button type="button" onClick="{{ outOfScope }}" style="height: 44px; padding: 0 14px; border: 1px solid #b9bfc8; border-radius: 10px; background: #ffffff; color: #222325; font-size: 13.5px; font-weight: 500; display: flex; align-items: center; gap: 12px">{{ f }}<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"></path></svg></button>
+          <button type="button" onClick="{{ outOfScope }}" style="height: 44px; padding: 0 14px; border: 1px solid var(--l-b9bfc8); border-radius: 10px; background: var(--b-ffffff); color: var(--t-222325); font-size: 13.5px; font-weight: 500; display: flex; align-items: center; gap: 12px">{{ f }}<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"></path></svg></button>
         </sc-for>
         <span style="flex: 1"></span>
         <button type="button" onClick="{{ outOfScope }}" style="height: 44px; padding: 0 20px; border: 0; border-radius: 10px; background: linear-gradient(135deg, #9b5cff, #6c22d9); color: #ffffff; font-size: 14px; font-weight: 600">PIX-AI 분석</button>
       </div>
-      <div style="margin-top: 32px; background: #f8fafc; border-radius: 12px; padding: 0 8px; display: flex; overflow-x: auto">
+      <div style="margin-top: 32px; background: var(--b-f8fafc); border-radius: 12px; padding: 0 8px; display: flex; overflow-x: auto">
         <sc-for list="{{ secs }}" as="s">
           <span style="flex: none; padding: 17px 12px 14px; font-size: 13.5px; font-weight: 500; color: {{ s.color }}; border-bottom: 2px solid {{ s.line }}">{{ s.label }}</span>
         </sc-for>
@@ -361,27 +369,27 @@ header span,header button{white-space:nowrap}
 
       <div style="margin-top: 44px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px">
         <div style="flex: 1 1 320px">
-          <h2 style="margin: 0; font-size: 19px; font-weight: 600; color: #191f28"><span style="color: #83610f">{{ secNo }}</span>  응답자 성별 및 연령 구성</h2>
-          <p style="margin: 6px 0 0; font-size: 13.5px; color: #515a65">2026년 12월 기준 성별과 연령 구성을 확인합니다. (예시 데이터)</p>
+          <h2 style="margin: 0; font-size: 19px; font-weight: 600; color: var(--t-191f28)"><span style="color: var(--t-83610f)">{{ secNo }}</span>  응답자 성별 및 연령 구성</h2>
+          <p style="margin: 6px 0 0; font-size: 13.5px; color: var(--t-515a65)">2026년 12월 기준 성별과 연령 구성을 확인합니다. (예시 데이터)</p>
         </div>
-        <button type="button" onClick="{{ goAge }}" style="height: 40px; padding: 0 14px; border: 1px solid #d5c2f8; border-radius: 10px; background: #f3eefe; color: #6420c9; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px">연령대 기준: {{ savedMode }}<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ gear }}"></path></svg></button>
+        <button type="button" onClick="{{ goAge }}" style="height: 40px; padding: 0 14px; border: 1px solid var(--l-d5c2f8); border-radius: 10px; background: var(--b-f3eefe); color: var(--t-6420c9); font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px">연령대 기준: {{ savedMode }}<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ gear }}"></path></svg></button>
       </div>
 
       <sc-if value="{{ isPx }}">
       <div style="margin-top: 22px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
-        <div style="flex: 0 1 260px; box-sizing: border-box; background: #f8fafc; border-radius: 12px; padding: 18px">
-          <div style="font-size: 13px; color: #45515f">성별</div>
-          <svg role="img" aria-label="성별 구성 도넛 차트" viewBox="0 0 120 120" style="display: block; width: 136px; height: 136px; margin: 8px auto 14px"><circle cx="60" cy="60" r="46" fill="none" stroke="#c9559b" stroke-width="22"></circle><circle cx="60" cy="60" r="46" fill="none" stroke="#4c86d9" stroke-width="22" pathLength="100" stroke-dasharray="{{ dash }}" transform="rotate(-90 60 60)"></circle><text x="60" y="66" text-anchor="middle" font-size="17" font-weight="600" fill="#222325">{{ total }}</text></svg>
-          <div style="display: flex; justify-content: space-around; font-size: 13px"><span style="color: #2a62b0">남 {{ male }}명</span><span style="color: #a83279">여 {{ female }}명</span></div>
+        <div style="flex: 0 1 260px; box-sizing: border-box; background: var(--b-f8fafc); border-radius: 12px; padding: 18px">
+          <div style="font-size: 13px; color: var(--t-45515f)">성별</div>
+          <svg role="img" aria-label="성별 구성 도넛 차트" viewBox="0 0 120 120" style="display: block; width: 136px; height: 136px; margin: 8px auto 14px"><circle cx="60" cy="60" r="46" fill="none" stroke="#c9559b" stroke-width="22"></circle><circle cx="60" cy="60" r="46" fill="none" stroke="#4c86d9" stroke-width="22" pathLength="100" stroke-dasharray="{{ dash }}" transform="rotate(-90 60 60)"></circle><text x="60" y="66" text-anchor="middle" font-size="17" font-weight="600" fill="var(--t-222325)">{{ total }}</text></svg>
+          <div style="display: flex; justify-content: space-around; font-size: 13px"><span style="color: var(--t-2a62b0)">남 {{ male }}명</span><span style="color: var(--t-a83279)">여 {{ female }}명</span></div>
         </div>
         <div style="flex: 1 1 420px; min-width: 0; max-width: 640px">
-          <div style="display: flex; justify-content: space-between; font-size: 13px; color: #45515f; margin-bottom: 16px"><span>연령</span><span>구성 {{ total }}명</span></div>
+          <div style="display: flex; justify-content: space-between; font-size: 13px; color: var(--t-45515f); margin-bottom: 16px"><span>연령</span><span>구성 {{ total }}명</span></div>
           <div style="display: flex; flex-direction: column; gap: 14px">
           <sc-for list="{{ applied }}" as="p">
             <div style="display: grid; grid-template-columns: 92px minmax(0, 1fr) 48px 52px; gap: 10px; align-items: center; font-size: 13.5px">
               <span style="font-weight: 500; white-space: nowrap">{{ p.label }}</span>
-              <span style="height: 11px; border-radius: 6px; background: #eef0f4; overflow: hidden; display: block"><span style="display: block; height: 100%; border-radius: 6px; background: #7a2fec; width: {{ p.w }}"></span></span>
-              <span style="text-align: right; color: #7a2fec">{{ p.pct }}</span>
+              <span style="height: 11px; border-radius: 6px; background: var(--b-eef0f4); overflow: hidden; display: block"><span style="display: block; height: 100%; border-radius: 6px; background: #7a2fec; width: {{ p.w }}"></span></span>
+              <span style="text-align: right; color: var(--t-7a2fec)">{{ p.pct }}</span>
               <span style="text-align: right; font-weight: 500">{{ p.n }}명</span>
             </div>
           </sc-for>
@@ -391,9 +399,9 @@ header span,header button{white-space:nowrap}
       </sc-if>
 
       <sc-if value="{{ isVoc }}">
-      <div style="margin-top: 20px; display: inline-flex; max-width: 100%; box-sizing: border-box; flex-wrap: wrap; gap: 2px; background: #f3f4f8; border: 1px solid #dfe2e6; border-radius: 10px; padding: 3px">
+      <div style="margin-top: 20px; display: inline-flex; max-width: 100%; box-sizing: border-box; flex-wrap: wrap; gap: 2px; background: var(--b-f3f4f8); border: 1px solid var(--l-dfe2e6); border-radius: 10px; padding: 3px">
         <sc-for list="{{ vocTabs }}" as="v">
-          <button type="button" aria-pressed="{{ v.on }}" onClick="{{ v.pick }}" style="height: 36px; padding: 0 13px; border-radius: 8px; border: 1px solid {{ v.line }}; background: {{ v.bg }}; color: #222325; font-size: 13px; font-weight: 500">{{ v.label }}</button>
+          <button type="button" aria-pressed="{{ v.on }}" onClick="{{ v.pick }}" style="height: 36px; padding: 0 13px; border-radius: 8px; border: 1px solid {{ v.line }}; background: {{ v.bg }}; color: var(--t-222325); font-size: 13px; font-weight: 500">{{ v.label }}</button>
         </sc-for>
       </div>
       <div style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 36px; align-items: flex-start">
@@ -402,14 +410,14 @@ header span,header button{white-space:nowrap}
             <div style="background: {{ p.cardBg }}; box-shadow: 0 0 0 1px {{ p.cardLine }}; border-radius: 12px; padding: 14px">
               <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 500"><span>{{ p.label }}</span><span>{{ p.n }}명</span></div>
               <div style="margin: 13px 0 11px; height: 9px; border-radius: 6px; overflow: hidden; background: #c9559b"><div style="height: 100%; background: #4c86d9; width: {{ p.mPct }}"></div></div>
-              <div style="display: flex; justify-content: space-between; font-size: 12px"><span style="color: #2a62b0">남 {{ p.mPct }}</span><span style="color: #a83279">여 {{ p.fPct }}</span></div>
+              <div style="display: flex; justify-content: space-between; font-size: 12px"><span style="color: var(--t-2a62b0)">남 {{ p.mPct }}</span><span style="color: var(--t-a83279)">여 {{ p.fPct }}</span></div>
             </div>
           </sc-for>
         </div>
         <div style="flex: 1.4 1 380px; min-width: 0">
-          <h3 style="margin: 0 0 6px; font-size: 14px; font-weight: 600; color: #1f66b0">{{ vocSelLabel }} 긍정 키워드 TOP5</h3>
+          <h3 style="margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--t-1f66b0)">{{ vocSelLabel }} 긍정 키워드 TOP5</h3>
           <sc-for list="{{ keywords }}" as="k">
-            <div style="display: flex; gap: 14px; align-items: center; height: 54px; border-bottom: 1px solid #dfe2e6; font-size: 13.5px"><span style="color: #515a65">{{ k.no }}</span><span style="font-weight: 600">{{ k.name }}</span><span style="flex: 1; color: #515a65; font-size: 12.5px">{{ k.cat }}</span><span>{{ k.n }}건</span></div>
+            <div style="display: flex; gap: 14px; align-items: center; height: 54px; border-bottom: 1px solid var(--l-dfe2e6); font-size: 13.5px"><span style="color: var(--t-515a65)">{{ k.no }}</span><span style="font-weight: 600">{{ k.name }}</span><span style="flex: 1; color: var(--t-515a65); font-size: 12.5px">{{ k.cat }}</span><span>{{ k.n }}건</span></div>
           </sc-for>
         </div>
       </div>
@@ -419,8 +427,8 @@ header span,header button{white-space:nowrap}
   </main>
 
   <sc-if value="{{ hasFooter }}">
-  <footer style="flex: none; min-height: 72px; box-sizing: border-box; border-top: 1px solid #cfd3d9; padding: 12px 28px 12px 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; background: #ffffff">
-    <span style="flex: 1 1 200px; font-size: 14px; color: #515a65">{{ savedText }}</span>
+  <footer style="flex: none; min-height: 72px; box-sizing: border-box; border-top: 1px solid var(--l-cfd3d9); padding: 12px 28px 12px 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; background: var(--b-ffffff)">
+    <span style="flex: 1 1 200px; font-size: 14px; color: var(--t-515a65)">{{ savedText }}</span>
     
     <button type="button" onClick="{{ openSave }}" disabled="{{ saveOff }}" style="height: 44px; padding: 0 30px; border: 0; border-radius: 10px; background: {{ saveBg }}; color: #ffffff; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"></path><path d="M7 3v4a1 1 0 0 0 1 1h7"></path></svg>저장</button>
   </footer>
@@ -429,26 +437,26 @@ header span,header button{white-space:nowrap}
 
 <sc-if value="{{ dialog }}">
 <div style="position: absolute; inset: 0; background: rgba(20,20,26,.45); backdrop-filter: blur(3px); display: grid; place-items: center; padding: 16px; z-index: 5">
-  <div role="dialog" aria-modal="true" aria-label="{{ dlgTitle }}" style="width: 100%; max-width: 420px; background: #ffffff; border-radius: 14px; overflow: hidden">
-    <div style="padding: 22px 24px 18px; border-bottom: 1px solid #dfe2e6">
-      <div style="font-size: 17px; font-weight: 600; color: #191f28">{{ dlgTitle }}</div>
-      <div style="margin-top: 6px; font-size: 13px; color: #515a65; word-break: keep-all">{{ dlgDesc }}</div>
+  <div role="dialog" aria-modal="true" aria-label="{{ dlgTitle }}" style="width: 100%; max-width: 420px; background: var(--b-panel); border-radius: 14px; overflow: hidden">
+    <div style="padding: 22px 24px 18px; border-bottom: 1px solid var(--l-dfe2e6)">
+      <div style="font-size: 17px; font-weight: 600; color: var(--t-191f28)">{{ dlgTitle }}</div>
+      <div style="margin-top: 6px; font-size: 13px; color: var(--t-515a65); word-break: keep-all">{{ dlgDesc }}</div>
     </div>
     <sc-if value="{{ dlgAdd }}">
       <div style="padding: 20px 24px">
         <label style="display: block; font-size: 13px; font-weight: 600">새 연령대가 시작되는 나이
-          <input type="text" inputmode="numeric" maxlength="2" placeholder="예: 65" value="{{ addVal }}" onChange="{{ addEdit }}" onKeyDown="{{ addKey }}" autoFocus="{{ yes }}" style="display: block; box-sizing: border-box; width: 100%; height: 44px; margin-top: 8px; border: 1px solid #b9bfc8; border-radius: 10px; padding: 0 13px; font-size: 16px; color: #222325; background: #ffffff"/></label>
+          <input type="text" inputmode="numeric" maxlength="2" placeholder="예: 65" value="{{ addVal }}" onChange="{{ addEdit }}" onKeyDown="{{ addKey }}" autoFocus="{{ yes }}" style="display: block; box-sizing: border-box; width: 100%; height: 44px; margin-top: 8px; border: 1px solid var(--l-b9bfc8); border-radius: 10px; padding: 0 13px; font-size: 16px; color: var(--t-222325); background: var(--b-ffffff)"/></label>
         <div style="margin-top: 8px; min-height: 20px; font-size: 12.5px; color: {{ addColor }}">{{ addMsg }}</div>
       </div>
     </sc-if>
     <sc-if value="{{ dlgSave }}">
       <div style="padding: 20px 24px; display: flex; flex-direction: column; gap: 14px; font-size: 13.5px; word-break: keep-all">
-        <div><div style="color: #515a65; font-size: 12.5px">변경 전</div><div style="margin-top: 3px">{{ before }}</div></div>
-        <div><div style="color: #6420c9; font-size: 12.5px; font-weight: 600">변경 후</div><div style="margin-top: 3px; font-weight: 600">{{ after }}</div></div>
+        <div><div style="color: var(--t-515a65); font-size: 12.5px">변경 전</div><div style="margin-top: 3px">{{ before }}</div></div>
+        <div><div style="color: var(--t-6420c9); font-size: 12.5px; font-weight: 600">변경 후</div><div style="margin-top: 3px; font-weight: 600">{{ after }}</div></div>
       </div>
     </sc-if>
-    <div style="background: #f8fafc; border-top: 1px solid #dfe2e6; padding: 14px 24px; display: flex; justify-content: flex-end; gap: 8px">
-      <button type="button" onClick="{{ closeDlg }}" style="height: 44px; padding: 0 18px; border: 1px solid #cfd3d9; border-radius: 10px; background: #ffffff; color: #222325; font-size: 13.5px; font-weight: 600">{{ dlgCancel }}</button>
+    <div style="background: var(--b-f8fafc); border-top: 1px solid var(--l-dfe2e6); padding: 14px 24px; display: flex; justify-content: flex-end; gap: 8px">
+      <button type="button" onClick="{{ closeDlg }}" style="height: 44px; padding: 0 18px; border: 1px solid var(--l-cfd3d9); border-radius: 10px; background: var(--b-ffffff); color: var(--t-222325); font-size: 13.5px; font-weight: 600">{{ dlgCancel }}</button>
       <button type="button" onClick="{{ dlgOk }}" disabled="{{ dlgOff }}" style="height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: {{ dlgBg }}; color: #ffffff; font-size: 13.5px; font-weight: 600">{{ dlgOkText }}</button>
     </div>
   </div>
@@ -457,29 +465,29 @@ header span,header button{white-space:nowrap}
 
 <sc-if value="{{ vDlg }}">
 <div style="position: absolute; inset: 0; background: rgba(20,20,26,.45); backdrop-filter: blur(3px); display: grid; place-items: center; padding: 16px; z-index: 5">
-  <div role="dialog" aria-modal="true" aria-label="{{ vdTitle }}" style="width: 100%; max-width: {{ vdW }}; max-height: 100%; background: #ffffff; border-radius: 14px; overflow: auto">
-    <div style="padding: 22px 26px 20px; border-bottom: 1px solid #cfd3d9; display: flex; gap: 12px">
-      <div style="flex: 1; min-width: 0"><div style="font-size: 18px; font-weight: 600; color: #191f28">{{ vdTitle }}</div><div style="margin-top: 8px; font-size: 13.5px; color: #515a65; word-break: keep-all">{{ vdDesc }}</div></div>
-      <button type="button" aria-label="닫기" onClick="{{ vdClose }}" style="width: 32px; height: 32px; flex: none; border: 0; background: none; color: #45515f; display: grid; place-items: center; padding: 0"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+  <div role="dialog" aria-modal="true" aria-label="{{ vdTitle }}" style="width: 100%; max-width: {{ vdW }}; max-height: 100%; background: var(--b-panel); border-radius: 14px; overflow: auto">
+    <div style="padding: 22px 26px 20px; border-bottom: 1px solid var(--l-cfd3d9); display: flex; gap: 12px">
+      <div style="flex: 1; min-width: 0"><div style="font-size: 18px; font-weight: 600; color: var(--t-191f28)">{{ vdTitle }}</div><div style="margin-top: 8px; font-size: 13.5px; color: var(--t-515a65); word-break: keep-all">{{ vdDesc }}</div></div>
+      <button type="button" aria-label="닫기" onClick="{{ vdClose }}" style="width: 32px; height: 32px; flex: none; border: 0; background: none; color: var(--t-45515f); display: grid; place-items: center; padding: 0"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
     </div>
     <sc-if value="{{ vdCh }}">
     <div style="padding: 24px 26px 18px">
-      <label style="display: block; font-size: 13px; font-weight: 600">채널명<input type="text" placeholder="예: 홈페이지" value="{{ vdName }}" onChange="{{ vdNameEdit }}" onKeyDown="{{ vdKey }}" style="display: block; box-sizing: border-box; width: 100%; height: 44px; margin-top: 8px; border: 1px solid #b9bfc8; border-radius: 10px; padding: 0 13px; font-size: 15px; font-weight: 400; color: #222325; background: #ffffff"/></label>
-      <div style="margin-top: 6px; min-height: 19px; font-size: 12.5px; color: #c02b3f">{{ vdErr }}</div>
+      <label style="display: block; font-size: 13px; font-weight: 600">채널명<input type="text" placeholder="예: 홈페이지" value="{{ vdName }}" onChange="{{ vdNameEdit }}" onKeyDown="{{ vdKey }}" style="display: block; box-sizing: border-box; width: 100%; height: 44px; margin-top: 8px; border: 1px solid var(--l-b9bfc8); border-radius: 10px; padding: 0 13px; font-size: 15px; font-weight: 400; color: var(--t-222325); background: var(--b-ffffff)"/></label>
+      <div style="margin-top: 6px; min-height: 19px; font-size: 12.5px; color: var(--t-c02b3f)">{{ vdErr }}</div>
     </div>
     </sc-if>
     <sc-if value="{{ vdKw }}">
     <div style="padding: 20px 26px 18px; display: flex; flex-direction: column; gap: 18px">
-      <label style="display: block; font-size: 13px; font-weight: 600">카테고리<select value="{{ vdCat }}" onChange="{{ vdCatEdit }}" style="display: block; box-sizing: border-box; width: 100%; height: 44px; margin-top: 8px; border: 1px solid #b9bfc8; border-radius: 10px; padding: 0 13px; font-size: 15px; font-weight: 400; color: #222325; background: #ffffff; width: 220px; font-family: inherit"><option value="">카테고리 선택</option><option value="진료/치료/검사 관련">진료/치료/검사 관련</option><option value="비용 관련">비용 관련</option><option value="시스템/절차 관련">시스템/절차 관련</option><option value="인적응대 관련">인적응대 관련</option><option value="서비스제공">서비스제공</option><option value="환경 관련">환경 관련</option><option value="기타문의">기타문의</option></select></label>
-      <div><label style="display: block; font-size: 13px; font-weight: 600">키워드<input type="text" placeholder="예: 응대 태도" value="{{ vdName }}" onChange="{{ vdNameEdit }}" style="display: block; box-sizing: border-box; width: 100%; height: 44px; margin-top: 8px; border: 1px solid #b9bfc8; border-radius: 10px; padding: 0 13px; font-size: 15px; font-weight: 400; color: #222325; background: #ffffff"/></label><sc-if value="{{ vdErr }}"><div style="margin-top: 6px; font-size: 12.5px; color: #c02b3f">{{ vdErr }}</div></sc-if></div>
+      <label style="display: block; font-size: 13px; font-weight: 600">카테고리<select value="{{ vdCat }}" onChange="{{ vdCatEdit }}" style="display: block; box-sizing: border-box; width: 100%; height: 44px; margin-top: 8px; border: 1px solid var(--l-b9bfc8); border-radius: 10px; padding: 0 13px; font-size: 15px; font-weight: 400; color: var(--t-222325); background: var(--b-ffffff); width: 220px; font-family: inherit"><option value="">카테고리 선택</option><option value="진료/치료/검사 관련">진료/치료/검사 관련</option><option value="비용 관련">비용 관련</option><option value="시스템/절차 관련">시스템/절차 관련</option><option value="인적응대 관련">인적응대 관련</option><option value="서비스제공">서비스제공</option><option value="환경 관련">환경 관련</option><option value="기타문의">기타문의</option></select></label>
+      <div><label style="display: block; font-size: 13px; font-weight: 600">키워드<input type="text" placeholder="예: 응대 태도" value="{{ vdName }}" onChange="{{ vdNameEdit }}" style="display: block; box-sizing: border-box; width: 100%; height: 44px; margin-top: 8px; border: 1px solid var(--l-b9bfc8); border-radius: 10px; padding: 0 13px; font-size: 15px; font-weight: 400; color: var(--t-222325); background: var(--b-ffffff)"/></label><sc-if value="{{ vdErr }}"><div style="margin-top: 6px; font-size: 12.5px; color: var(--t-c02b3f)">{{ vdErr }}</div></sc-if></div>
       <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px">
-        <label style="display: block; font-size: 13px; font-weight: 600">긍정 선택 문구<input type="text" placeholder="예: 친절한 응대" value="{{ vdPos }}" onChange="{{ vdPosEdit }}" style="display: block; box-sizing: border-box; width: 100%; height: 44px; margin-top: 8px; border: 1px solid #b9bfc8; border-radius: 10px; padding: 0 13px; font-size: 15px; font-weight: 400; color: #222325; background: #ffffff"/></label>
-        <label style="display: block; font-size: 13px; font-weight: 600">부정 선택 문구<input type="text" placeholder="예: 불친절한 응대" value="{{ vdNeg }}" onChange="{{ vdNegEdit }}" style="display: block; box-sizing: border-box; width: 100%; height: 44px; margin-top: 8px; border: 1px solid #b9bfc8; border-radius: 10px; padding: 0 13px; font-size: 15px; font-weight: 400; color: #222325; background: #ffffff"/></label>
+        <label style="display: block; font-size: 13px; font-weight: 600">긍정 선택 문구<input type="text" placeholder="예: 친절한 응대" value="{{ vdPos }}" onChange="{{ vdPosEdit }}" style="display: block; box-sizing: border-box; width: 100%; height: 44px; margin-top: 8px; border: 1px solid var(--l-b9bfc8); border-radius: 10px; padding: 0 13px; font-size: 15px; font-weight: 400; color: var(--t-222325); background: var(--b-ffffff)"/></label>
+        <label style="display: block; font-size: 13px; font-weight: 600">부정 선택 문구<input type="text" placeholder="예: 불친절한 응대" value="{{ vdNeg }}" onChange="{{ vdNegEdit }}" style="display: block; box-sizing: border-box; width: 100%; height: 44px; margin-top: 8px; border: 1px solid var(--l-b9bfc8); border-radius: 10px; padding: 0 13px; font-size: 15px; font-weight: 400; color: var(--t-222325); background: var(--b-ffffff)"/></label>
       </div>
     </div>
     </sc-if>
-    <div style="background: #f8fafc; border-top: 1px solid #cfd3d9; padding: 16px 26px; display: flex; justify-content: flex-end; gap: 9px">
-      <button type="button" onClick="{{ vdClose }}" style="height: 40px; padding: 0 15px; border: 1px solid #b9bfc8; border-radius: 9px; background: #ffffff; color: #222325; font-size: 13.5px; font-weight: 600">취소</button>
+    <div style="background: var(--b-f8fafc); border-top: 1px solid var(--l-cfd3d9); padding: 16px 26px; display: flex; justify-content: flex-end; gap: 9px">
+      <button type="button" onClick="{{ vdClose }}" style="height: 40px; padding: 0 15px; border: 1px solid var(--l-b9bfc8); border-radius: 9px; background: var(--b-ffffff); color: var(--t-222325); font-size: 13.5px; font-weight: 600">취소</button>
       <button type="button" onClick="{{ vdOk }}" disabled="{{ vdOff }}" style="height: 40px; padding: 0 15px; border: 0; border-radius: 9px; background: {{ vdBg }}; color: {{ vdColor }}; font-size: 13.5px; font-weight: 600">{{ vdOkText }}</button>
     </div>
   </div>
@@ -487,7 +495,7 @@ header span,header button{white-space:nowrap}
 </sc-if>
 
 <div role="status" style="position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 6; max-width: 90%">
-  <sc-if value="{{ toast }}"><div style="background: #222325; color: #ffffff; border-radius: 10px; padding: 12px 18px; font-size: 13.5px; font-weight: 500">{{ toast }}</div></sc-if>
+  <sc-if value="{{ toast }}"><div style="background: var(--b-222325); color: #ffffff; border-radius: 10px; padding: 12px 18px; font-size: 13.5px; font-weight: 500">{{ toast }}</div></sc-if>
 </div>
 </div>
 </script>
@@ -524,6 +532,7 @@ const R = (x, y, w, h, r) => `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} $
 const C = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 -${2 * r} 0`;
 const GEAR = 'M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z' + C(12, 12, 3);
 const IC = {
+  sun: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41',
   dash: R(3, 3, 7, 9, 1) + R(14, 3, 7, 5, 1) + R(14, 12, 7, 9, 1) + R(3, 16, 7, 5, 1),
   users: 'M18 21a8 8 0 0 0-16 0' + C(10, 8, 5) + 'M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3',
   clip: R(8, 2, 8, 4, 1) + 'M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M12 11h4M12 16h4M8 11h.01M8 16h.01',
@@ -561,6 +570,7 @@ class App extends React.Component {
     super(props);
     // 페이지를 열면 항상 기본값(10세 단위, 연령대로 표기)으로 시작
     this.state.side = innerWidth > 900;
+    this.state.dark = document.documentElement.classList.contains('dark');
     // 다른 메뉴 화면에서 #kw, #slist처럼 바로 열 수 있다
     const first = location.hash.slice(1);
     if (['kw', 'slist', 'age', 'vset', 'sset', 'px', 'voc'].includes(first)) this.state.page = first;
@@ -615,7 +625,7 @@ class App extends React.Component {
     const s = this.state, b = this.bands({ ...s, style: 'dae' })[i], key = `${b.from}-${b.to}`, bad = ok && dups.includes(b.label);
     const put = v => { const nm = { ...this.state.nm }; if (v === null) delete nm[key]; else nm[key] = v; this.setState({ nm }); };
     return {
-      label: ok ? b.label : '-', named: ok, unnamed: !ok, name: s.nm[key] ?? b.label, nameAria: `${i + 1}번 연령대 이름`, nameBad: bad, nameLine: bad ? '#c02b3f' : '#b9bfc8',
+      label: ok ? b.label : '-', named: ok, unnamed: !ok, name: s.nm[key] ?? b.label, nameAria: `${i + 1}번 연령대 이름`, nameBad: bad, nameLine: bad ? 'var(--l-c02b3f)' : 'var(--l-b9bfc8)',
       nameEdit: e => put(e.target.value.slice(0, 10)),
       nameDone: () => {
         const v = this.state.nm[key];
@@ -652,11 +662,11 @@ class App extends React.Component {
     return {
       isSset: s.page === 'sset', isSlist: s.page === 'slist', isSdet: s.page === 'sdet', goSlist: () => this.go('slist'),
       svCnt: s.sub.cnt, svWho: s.sub.who, svEnd: s.sub.end, svCntEdit: put('cnt'), svWhoEdit: put('who'), svEndEdit: put('end'),
-      svTotal: SURVEYS.length, surveys: SURVEYS.map((x, i) => ({ ...x, aria: x.name + ' 관리', go: () => { this.setState({ sv: i }); this.go('sdet'); }, line: i ? '#b9bfc8' : '#dcf7ea', bg: i ? '#ffffff' : '#dcf7ea', color: i ? '#222325' : '#0f6b47' })),
+      svTotal: SURVEYS.length, surveys: SURVEYS.map((x, i) => ({ ...x, aria: x.name + ' 관리', go: () => { this.setState({ sv: i }); this.go('sdet'); }, line: i ? 'var(--l-b9bfc8)' : 'var(--l-dcf7ea)', bg: i ? 'var(--b-ffffff)' : 'var(--b-dcf7ea)', color: i ? 'var(--t-222325)' : 'var(--t-0f6b47)' })),
       svName: v.name, svInfo: [['설문명', v.name], ['설문 유형', '환자경험평가'], ['환자경험평가 기간', v.term], ['심평원 평가 차수', v.round === '-' ? '-' : `${v.round}(${v.year}년)`], ['상태', v.state]].map(([k, v]) => ({ k, v })),
       vocEnd: s.vsub.end, vocEndEdit: e => this.setState({ vsub: { ...this.state.vsub, end: e.target.value } }), vocWho: s.vsub.who, vocWhoEdit: e => this.setState({ vsub: { ...this.state.vsub, who: e.target.value } }),
       ...(key ? {
-        hasFooter: true, canCancel: false, saveOff: !dirty, saveBg: dirty ? '#7a2fec' : '#c4a3f7',
+        hasFooter: true, canCancel: false, saveOff: !dirty, saveBg: dirty ? '#7a2fec' : 'var(--b-c4a3f7)',
         savedText: dirty ? '저장하지 않은 변경 사항이 있습니다.' : at ? '최근 저장일 ' + at : '현재 설정 적용 중',
         openSave: () => {
           const t = new Date(), z = n => String(n).padStart(2, '0'), h = t.getHours();
@@ -673,7 +683,7 @@ class App extends React.Component {
     const open = (key, x, mode) => () => set({ vd: { key, mode, id: x?.id, name: x?.name || '', cat: x?.cat || '', pos: x?.pos || '', neg: x?.neg || '' } });
     const cat = s.kwCat, q = s.kwQ.trim(), inCat = s.keywords.filter(k => !cat || k.cat === cat);
     const shown = inCat.filter(k => (s.kwState === 'all' || k.on === (s.kwState === 'on')) && (!q || [k.name, k.pos, k.neg].some(w => w.includes(q))));
-    const cards = shown.map(k => ({ ...k, toggle: flip('keywords', k.id), name_c: k.on ? '#191f28' : '#5d6875', check: k.on ? '#7a2fec' : '#6b7480', pos_c: k.on ? '#2b6cb0' : '#5d6875', neg_c: k.on ? '#b83245' : '#5d6875', editAria: k.name + ' 수정', delAria: k.name + ' 삭제', edit: open('keywords', k, 'edit'), del: open('keywords', k, 'del') }));
+    const cards = shown.map(k => ({ ...k, toggle: flip('keywords', k.id), name_c: k.on ? 'var(--t-191f28)' : 'var(--t-5d6875)', check: k.on ? 'var(--t-7a2fec)' : 'var(--t-6b7480)', pos_c: k.on ? 'var(--t-2b6cb0)' : 'var(--t-5d6875)', neg_c: k.on ? 'var(--t-b83245)' : 'var(--t-5d6875)', editAria: k.name + ' 수정', delAria: k.name + ' 삭제', edit: open('keywords', k, 'edit'), del: open('keywords', k, 'del') }));
     const own = cards.filter(k => k.own), std = cards.filter(k => !k.own);
     const isCh = d?.key === 'channels', del = d?.mode === 'del', add = d?.mode === 'add', word = isCh ? '채널' : '키워드', name = d?.name.trim();
     const dup = !!d && !del && this.state[d.key].some(x => x.id !== d.id && x.name === name);
@@ -689,10 +699,10 @@ class App extends React.Component {
       isVset: s.page === 'vset', isKw: s.page === 'kw', goVset: () => this.go('vset'),
       vRefresh: () => this.say('최신 상태입니다.'),
       chAdd: open('channels', null, 'add'),
-      channels: s.channels.map(c => ({ ...c, free: !c.fixed, swAria: c.name + ' 사용 여부', editAria: c.name + ' 수정', delAria: c.name + ' 삭제', toggle: flip('channels', c.id), edit: open('channels', c, 'edit'), del: open('channels', c, 'del'), pad: c.on ? '25px' : '3px', bg: c.fixed ? '#c4a3f7' : c.on ? '#8b3dff' : '#b9bfc8' })),
-      kwCats: ['', ...CATS].map(c => { const on = c === cat; return { label: c || '전체', n: s.keywords.filter(k => !c || k.cat === c).length, on, pick: () => set({ kwCat: c }), line: on ? '#7a2fec' : '#cfd3d9', bg: on ? '#f1eafd' : '#ffffff' }; }),
+      channels: s.channels.map(c => ({ ...c, free: !c.fixed, swAria: c.name + ' 사용 여부', editAria: c.name + ' 수정', delAria: c.name + ' 삭제', toggle: flip('channels', c.id), edit: open('channels', c, 'edit'), del: open('channels', c, 'del'), pad: c.on ? '25px' : '3px', bg: c.fixed ? 'var(--b-c4a3f7)' : c.on ? '#8b3dff' : 'var(--b-b9bfc8)' })),
+      kwCats: ['', ...CATS].map(c => { const on = c === cat; return { label: c || '전체', n: s.keywords.filter(k => !c || k.cat === c).length, on, pick: () => set({ kwCat: c }), line: on ? 'var(--l-7a2fec)' : 'var(--l-cfd3d9)', bg: on ? 'var(--b-f1eafd)' : 'var(--b-ffffff)' }; }),
       kwCatName: cat || '전체 카테고리', kwN: shown.length,
-      kwStates: [['all', '전체', inCat.length], ['on', '활성', inCat.filter(k => k.on).length], ['off', '비활성', inCat.filter(k => !k.on).length]].map(([k, label, n]) => { const on = s.kwState === k; return { label, n, on, pick: () => set({ kwState: k }), bg: on ? '#eee5fd' : 'transparent', color: on ? '#6420c9' : '#45515f' }; }),
+      kwStates: [['all', '전체', inCat.length], ['on', '활성', inCat.filter(k => k.on).length], ['off', '비활성', inCat.filter(k => !k.on).length]].map(([k, label, n]) => { const on = s.kwState === k; return { label, n, on, pick: () => set({ kwState: k }), bg: on ? 'var(--b-eee5fd)' : 'transparent', color: on ? 'var(--t-6420c9)' : 'var(--t-45515f)' }; }),
       kwQ: s.kwQ, kwSearch: e => set({ kwQ: e.target.value }), kwAdd: open('keywords', null, 'add'),
       kwOwn: own, kwHasOwn: own.length > 0, kwOwnN: own.length, kwStd: std, kwHasStd: std.length > 0, kwStdN: std.length, kwNone: !cards.length,
       vDlg: !!d, vdCh: isCh && !del, vdKw: !!d && !isCh && !del, vdW: isCh || del ? '440px' : '520px',
@@ -701,7 +711,7 @@ class App extends React.Component {
       vdName: d?.name || '', vdNameEdit: e => edit({ name: e.target.value }), vdCat: d?.cat || '', vdCatEdit: e => edit({ cat: e.target.value }),
       vdPos: d?.pos || '', vdPosEdit: e => edit({ pos: e.target.value }), vdNeg: d?.neg || '', vdNegEdit: e => edit({ neg: e.target.value }),
       vdErr: dup ? `이미 등록된 ${word}입니다.` : '', vdKey: e => { if (e.key === 'Enter' && !e.nativeEvent?.isComposing) ok(); },
-      vdOk: ok, vdOff: !ready, vdOkText: del ? '삭제' : add ? '추가' : '저장', vdBg: !ready ? '#eceff4' : del ? '#c02b3f' : '#8b3dff', vdColor: ready ? '#ffffff' : '#6b7480',
+      vdOk: ok, vdOff: !ready, vdOkText: del ? '삭제' : add ? '추가' : '저장', vdBg: !ready ? 'var(--b-eceff4)' : del ? '#c02b3f' : '#8b3dff', vdColor: ready ? '#ffffff' : 'var(--t-6b7480)',
       vdClose: () => set({ vd: null })
     };
   }
@@ -716,7 +726,7 @@ class App extends React.Component {
     const inVoc = s.page === 'kw', inSv = s.page === 'slist' || s.page === 'sdet', goSlist = () => this.go('slist');
     const isStat = s.page === 'px' || s.page === 'voc', setName = top ? '설정' : '환경 설정';
     const cand = () => this.say('확장 구조를 보여주기 위한 예시 항목입니다.');
-    const V = '#6420c9', ext = !!this.props.showExamples;
+    const V = 'var(--t-6420c9)', ext = !!this.props.showExamples;
     const X = (label, desc, d) => ({ label, desc, d, sample: true, go: cand });
     const savedName = this.labels(s.saved).join('|') === this.labels({ rows: PRESET['10'] }).join('|') ? '기본값' : '병원 설정';
     const groups = [
@@ -732,13 +742,13 @@ class App extends React.Component {
       { title: '메뉴별 설정', desc: '각 메뉴에 적용되는 기준입니다.', items: [
         { label: 'VOC 설정', desc: 'VOC 제출 기준 및 접수 채널', d: IC.msg, go: () => this.go('vset') },
         { label: '설문 설정', desc: '설문 제출 기준', d: IC.clip, go: () => this.go('sset') }] }
-    ].map(g => ({ ...g, items: g.items.map((i, n) => ({ sample: false, ...i, line: n ? '#e3e6ea' : 'transparent' })) }));
-    const K = (label, go) => ({ label, go, link: !!go, plain: !go, color: '#515a65', weight: 400 });
+    ].map(g => ({ ...g, items: g.items.map((i, n) => ({ sample: false, ...i, line: n ? 'var(--l-e3e6ea)' : 'transparent' })) }));
+    const K = (label, go) => ({ label, go, link: !!go, plain: !go, color: 'var(--t-515a65)', weight: 400 });
     const crumbs = s.page === 'slist' ? [K('설문 목록')] : s.page === 'sdet' ? [K('설문 목록', goSlist), K('설문 관리')] : inVoc ? [K('고객의 소리'), K('키워드 관리')] : isStat ? [K('통계'), K(s.page === 'px' ? '환자경험평가 통계' : 'VOC 통계')] : [...(top ? [] : [K('운영 관리')]), ...(s.page === 'age' ? [K(setName, goHome), K('연령대 설정')] : s.page === 'vset' ? [K(setName, goHome), K('VOC 설정')] : s.page === 'sset' ? [K(setName, goHome), K('설문 설정')] : [K(setName)])];
-    Object.assign(crumbs[crumbs.length - 1], { color: '#222325', weight: 600 });
-    const ON = '#7c1fff';
-    const N = (label, d, act, go, subs, isNew) => ({ label, d, go, isNew: !!isNew, bg: act ? '#eee5fd' : 'transparent', color: act ? ON : '#515a65', hasSubs: subs.length > 0, subs });
-    const S = (label, key, go, isNew) => ({ label, go, isNew: !!isNew, color: s.page === key ? ON : '#5d6875', weight: s.page === key ? 600 : 500 });
+    Object.assign(crumbs[crumbs.length - 1], { color: 'var(--t-222325)', weight: 600 });
+    const ON = 'var(--t-7c1fff)';
+    const N = (label, d, act, go, subs, isNew) => ({ label, d, go, isNew: !!isNew, bg: act ? 'var(--b-eee5fd)' : 'transparent', color: act ? ON : 'var(--t-515a65)', hasSubs: subs.length > 0, subs });
+    const S = (label, key, go, isNew) => ({ label, go, isNew: !!isNew, color: s.page === key ? ON : 'var(--t-5d6875)', weight: s.page === key ? 600 : 500 });
     const to = file => () => { location.href = '../' + file; };
     const nav = [
       N('대시보드', IC.dash, false, to('index.html'), []), N('환자관리', IC.users, false, to('master/patients.html'), []),
@@ -756,7 +766,7 @@ class App extends React.Component {
     const prev = this.tally(draft || this.bands(s.saved));
     const savedBands = this.bands(s.saved);
     const voc = Math.min(s.voc, savedBands.length);
-    const applied = this.tally(savedBands).map((p, i) => ({ ...p, cardBg: voc === i + 1 ? '#f3eefe' : '#f8fafc', cardLine: voc === i + 1 ? '#8b3dff' : 'transparent' }));
+    const applied = this.tally(savedBands).map((p, i) => ({ ...p, cardBg: voc === i + 1 ? 'var(--b-f3eefe)' : 'var(--b-f8fafc)', cardLine: voc === i + 1 ? 'var(--l-8b3dff)' : 'transparent' }));
     const share = voc ? applied[voc - 1].n / PEOPLE.length : 1;
     const kw = KW.map(k => ({ name: k[0], cat: k[1], n: voc ? Math.max(k[2] > 12 && applied[voc - 1].n ? 1 : 0, Math.round(k[2] * share)) : k[2] })).map((k, i) => ({ ...k, no: i + 1 }));
 
@@ -779,7 +789,7 @@ class App extends React.Component {
       leaveSub: { t: '저장하지 않은 변경 사항', d: `화면을 이동하면 변경한 ${s.page === 'vset' ? 'VOC 설정이' : s.page === 'sset' ? '설문 설정이' : '제출 조건이'} 저장되지 않습니다.`, c: '계속 편집', o: '저장하지 않고 이동', ok: () => this.setState({ sub: s.subSaved, vsub: s.vsubSaved, channels: s.channelsSaved, page: s.next, dialog: '' }) }
     }[dg] || {};
 
-    const seg = (on, off) => ({ on, off: !!off, bg: on ? '#ffffff' : 'transparent', line: on ? '#c6cbd3' : 'transparent', color: off ? '#6b7480' : '#222325' });
+    const seg = (on, off) => ({ on, off: !!off, bg: on ? 'var(--b-ffffff)' : 'transparent', line: on ? 'var(--l-c6cbd3)' : 'transparent', color: off ? 'var(--t-6b7480)' : 'var(--t-222325)' });
     const pxSecs = ['전체 현황', '등급 추이', '월별 추이', '응답자 구성', '영역별 점수', '문항별 점수', '상세 문항', '병동별', '진료과별', '의사별'];
     const vocSecs = ['전체 현황', '유형별', 'AI 감지', '월별 추이', '채널별', '부서칭찬', '직원칭찬', '응답자 구성', '키워드 분석', '병동별', '진료과별'];
     const isVoc = s.page === 'voc';
@@ -787,20 +797,20 @@ class App extends React.Component {
     return {
       ...this.vocVals(),
       nav, side: s.side, sideClosed: !s.side, toggleSide: () => this.setState({ side: !s.side }),
-      tools: [{ label: 'QR 코드', d: IC.qr }, { label: '다크 모드', d: IC.moon }, { label: '화면 전환', d: IC.swap }, { label: '로그아웃', d: IC.out }],
+      tools: [{ label: 'QR 코드', d: IC.qr, go: oos }, { label: s.dark ? '라이트 모드' : '다크 모드', d: s.dark ? IC.sun : IC.moon, go: () => { setDark(!s.dark); this.setState({ dark: !s.dark }); } }, { label: '화면 전환', d: IC.swap, go: oos }, { label: '로그아웃', d: IC.out, go: oos }],
       outOfScope: oos, goAge, gear: GEAR,
       isSimple: true, hasFooter: s.page === 'age',
       byAge: s.style === 'se', mixed: valid && s.style === 'dae' && this.bands(s).some(b => /세/.test(b.label) && !s.nm[`${b.from}-${b.to}`]),
       names: [['dae', '연령대로 표기'], ['se', '나이로 표기']].map(([k, label]) => {
         // 예시는 현재 설정한 연령대의 두 번째·세 번째 이름으로 표시
         const on = eff === k, l = this.bands({ ...(valid ? s : s.saved), style: k }).map(b => b.label), example = `(${(l.length > 2 ? l.slice(1, 3) : l).join(', ')})`;
-        return { label, example, on, group: this.gid + 'n', pick: () => this.setState({ style: k }), line: on ? '#7a2fec' : '#cfd3d9', bg: on ? '#faf7ff' : '#ffffff' };
+        return { label, example, on, group: this.gid + 'n', pick: () => this.setState({ style: k }), line: on ? 'var(--l-7a2fec)' : 'var(--l-cfd3d9)', bg: on ? 'var(--b-faf7ff)' : 'var(--b-ffffff)' };
       }),
       isHome: s.page === 'home', isAge: s.page === 'age', isStat, isPx: s.page === 'px', isVoc, groups, crumbs, goHome, setName,
       banner: s.banner, closeBanner: () => this.setState({ banner: false }),
       count: s.rows.length + 1,
       reset: () => this.setState({ nm: {}, mode: '10', style: 'dae', rows: PRESET['10'].slice() }),
-      openAdd: () => this.setState({ dialog: 'add', addVal: '' }), addOff: addOffAll, addBg: addOffAll ? '#c4a3f7' : '#7a2fec',
+      openAdd: () => this.setState({ dialog: 'add', addVal: '' }), addOff: addOffAll, addBg: addOffAll ? 'var(--t-c4a3f7)' : 'var(--t-7a2fec)',
       rows: [0, ...s.rows].map((v, i) => {
         const k = i - 1, fixed = i === 0, open = i === s.rows.length, nx = s.rows[i];
         // 경계값 하나를 앞 구간의 종료 나이와 뒤 구간의 시작 나이가 공유
@@ -808,27 +818,27 @@ class App extends React.Component {
         const low = fixed ? 0 : Number(v);
         const endErr = open || s.byEnd !== i || !errs[i] ? '' : nx === '' ? '나이를 입력해 주세요.' : Number(nx) > 99 ? '98세 이하로 입력해 주세요.' : `${low}세 이상 입력해 주세요.`;
         const end = open || nx === '' || Number(nx) < 1 ? '' : String(Number(nx) - 1);
-        return { no: i + 1, fixed, editable: !fixed, s: ty && ty.row === i && !ty.end ? ty.val : String(v), aria: `${i + 1}번 연령대 시작 나이`, delAria: `${i + 1}번 연령대 삭제`, bad: !!err, err, line: err ? '#c02b3f' : '#b9bfc8', open, endEditable: !open, end: ty && ty.row === i && ty.end ? ty.val : end, endAria: `${i + 1}번 연령대 종료 나이`, endBad: !!endErr, endErr, endLine: endErr ? '#c02b3f' : '#b9bfc8',
+        return { no: i + 1, fixed, editable: !fixed, s: ty && ty.row === i && !ty.end ? ty.val : String(v), aria: `${i + 1}번 연령대 시작 나이`, delAria: `${i + 1}번 연령대 삭제`, bad: !!err, err, line: err ? 'var(--l-c02b3f)' : 'var(--l-b9bfc8)', open, endEditable: !open, end: ty && ty.row === i && ty.end ? ty.val : end, endAria: `${i + 1}번 연령대 종료 나이`, endBad: !!endErr, endErr, endLine: endErr ? 'var(--l-c02b3f)' : 'var(--l-b9bfc8)',
           endEdit: e => this.setState({ typing: { row: i, end: true, val: digits(e) } }),
-          ...this.nameVals(i, (fixed || !errs[k]) && (open || !errs[i]), dups), delOff: s.rows.length <= 1, delColor: s.rows.length <= 1 ? '#c3c8d0' : '#5d6875',
+          ...this.nameVals(i, (fixed || !errs[k]) && (open || !errs[i]), dups), delOff: s.rows.length <= 1, delColor: s.rows.length <= 1 ? 'var(--t-c3c8d0)' : 'var(--t-5d6875)',
           edit: e => this.setState({ typing: { row: i, end: false, val: digits(e) } }),
           del: () => this.setState({ rows: s.rows.filter((_, j) => j !== k), mode: 'custom', byEnd: -1 }) };
       }),
       total: PEOPLE.length,
       savedText: !valid || dups.length ? '입력 오류를 수정한 후 저장할 수 있습니다.' : dirty ? '저장하지 않은 변경 사항이 있습니다.' : s.savedAt ? '최근 저장일 ' + s.savedAt : '시스템 기본값 적용 중',
       commit: () => this.commit(), enter: e => { if (e.key === 'Enter') e.target.blur(); },
-      openSave: () => { const n = this.state; if (!n.typing && n.rows.every((_, i) => !this.errOf(n.rows, i)) && !this.dup(n).length && !this.same(n, n.saved)) this.setState({ dialog: 'save' }); }, saveOff: dups.length > 0 || (!canSave && !ty), saveBg: canSave || (ty && !dups.length) ? '#7a2fec' : '#c4a3f7',
+      openSave: () => { const n = this.state; if (!n.typing && n.rows.every((_, i) => !this.errOf(n.rows, i)) && !this.dup(n).length && !this.same(n, n.saved)) this.setState({ dialog: 'save' }); }, saveOff: dups.length > 0 || (!canSave && !ty), saveBg: canSave || (ty && !dups.length) ? '#7a2fec' : 'var(--b-c4a3f7)',
       yes: true, addKey: e => { if (e.key === 'Enter' && addOk) dlg.ok(); },
       dialog: !!dg, dlgAdd: dg === 'add', dlgSave: dg === 'save', dlgTitle: dlg.t, dlgDesc: dlg.d, dlgCancel: dlg.c, dlgOkText: dlg.o, dlgOk: dlg.ok,
-      dlgOff: dg === 'add' && !addOk, dlgBg: dg === 'add' && !addOk ? '#c4a3f7' : '#7a2fec',
+      dlgOff: dg === 'add' && !addOk, dlgBg: dg === 'add' && !addOk ? 'var(--b-c4a3f7)' : '#7a2fec',
       closeDlg: () => this.setState({ dialog: '' }),
-      addVal: s.addVal, addEdit: e => this.setState({ addVal: digits(e) }), addMsg: addErr || '1~99세 사이로 입력해 주세요.', addColor: addErr ? '#c02b3f' : '#515a65',
+      addVal: s.addVal, addEdit: e => this.setState({ addVal: digits(e) }), addMsg: addErr || '1~99세 사이로 입력해 주세요.', addColor: addErr ? 'var(--t-c02b3f)' : 'var(--t-515a65)',
       before: savedBands.map(b => b.label).join(' · '), after: draft ? draft.map(b => b.label).join(' · ') : '',
       toast: s.toast,
       statTitle: isVoc ? 'VOC 통계' : '환자경험평가 통계',
       statDesc: isVoc ? '접수 경로와 감성 분석을 바탕으로 개선 우선순위를 확인합니다.' : '6차(2026년) · 월별 · 2026년 12월 기준으로 개선 우선순위를 확인합니다.',
       filters: isVoc ? ['2026년', '월별', '12월', '회원 구분'] : ['2026년 6차 환자경험평가', '2026년 12월', '회원 구분'],
-      secs: (isVoc ? vocSecs : pxSecs).map((l, i) => { const on = l === '응답자 구성'; return { label: `${i + 1}. ${l}`, color: on ? '#83610f' : '#515a65', line: on ? '#83610f' : 'transparent' }; }),
+      secs: (isVoc ? vocSecs : pxSecs).map((l, i) => { const on = l === '응답자 구성'; return { label: `${i + 1}. ${l}`, color: on ? 'var(--t-83610f)' : 'var(--t-515a65)', line: on ? 'var(--l-83610f)' : 'transparent' }; }),
       secNo: isVoc ? '8.' : '4.', savedMode: savedName,
       applied, male: males, female: PEOPLE.length - males, dash: `${males / PEOPLE.length * 100} 100`,
       vocTabs: ['전체', ...savedBands.map(b => b.label)].map((label, i) => ({ label, ...seg(voc === i), pick: () => this.setState({ voc: i }) })),
