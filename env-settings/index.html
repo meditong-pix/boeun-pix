@@ -553,10 +553,10 @@ const KEYWORDS = [{ id: 'k0', own: true, name: '키워드추가', cat: CATS[0], 
 
 const SURVEYS = [['2026년 6차 환자경험평가', '2026', '6차', '26-01-01 ~ 27-08-31', '26개'], ['2025년 5차 환자경험평가', '2025', '5차', '25-01-01 ~ 25-12-31', '26개'], ['2024년 환자경험평가(시범조사)', '2024', '-', '24-01-01 ~ 24-12-31', '24개'], ['2023년 4차 환자경험평가', '2023', '4차', '23-07-01 ~ 23-09-30', '24개'], ['2021년 3차 환자경험평가', '2021', '3차', '21-07-01 ~ 21-09-30', '24개'], ['2019년 2차 환자경험평가', '2019', '2차', '19-07-01 ~ 19-09-30', '24개'], ['2017년 1차 환자경험평가', '2017', '1차', '17-07-01 ~ 17-09-30', '24개']]
   .map(([name, year, round, term, q], i) => ({ name, year, round, term, q, no: 7 - i, state: i ? '종료' : '진행' }));
-const SUBMIT = { cnt: '1회', who: '전체', end: '퇴원 전까지' };
+const SUBMIT = { cnt: '1회', who: '전체', end: '기간 제한 없음' };
 
 class App extends React.Component {
-  state = { page: 'home', side: true, banner: true, mode: '10', style: 'dae', rows: PRESET['10'], byEnd: -1, nm: {}, saved: { mode: '10', style: 'dae', rows: PRESET['10'] }, savedAt: '', dialog: '', addVal: '', next: '', toast: '', voc: 0, channels: CHANNELS, keywords: KEYWORDS, kwCat: '', kwState: 'all', kwQ: '', vd: null, sv: 0, sub: SUBMIT, subSaved: SUBMIT, subAt: '', vsub: { who: '전체', end: '퇴원 전까지' }, vsubSaved: { who: '전체', end: '퇴원 전까지' }, vsubAt: '', channelsSaved: CHANNELS };
+  state = { page: 'home', side: true, banner: true, mode: '10', style: 'dae', rows: PRESET['10'], byEnd: -1, nm: {}, saved: { mode: '10', style: 'dae', rows: PRESET['10'] }, savedAt: '', dialog: '', addVal: '', next: '', toast: '', voc: 0, channels: CHANNELS, keywords: KEYWORDS, kwCat: '', kwState: 'all', kwQ: '', vd: null, sv: 0, sub: SUBMIT, subSaved: SUBMIT, subAt: '', vsub: { who: '전체', end: '기간 제한 없음' }, vsubSaved: { who: '전체', end: '기간 제한 없음' }, vsubAt: '', channelsSaved: CHANNELS };
   constructor(props) {
     super(props);
     // 페이지를 열면 항상 기본값(10세 단위, 연령대로 표기)으로 시작
